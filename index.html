@@ -170,6 +170,11 @@
     .ammo-base-hint {
       font-size: 0.7rem; color: #475569; margin-top: 6px; display: flex; justify-content: space-between; align-items: center;
     }
+    .btn-return-ammo {
+      width: 100%; margin-top: 6px; padding: 7px 8px; border-radius: 7px; border: none;
+      background: #16a34a; color: #fff; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-return-ammo:active { background: #15803d; }
 
     /* Modal 彈窗 */
     .modal-overlay {
@@ -433,8 +438,8 @@
             '• <strong>快跌乖離（累計水位補齊制）</strong>：-12% 補至 30%、-15% 補至 80%、-18% 補至 100% 抽空（單日跳水直接點最終跌幅即可；雙達 -15% 維持 4:1）。<br/>' +
             '• <strong>緩跌價格</strong>：較本季基準點每跌 10%，買入彈藥庫 10%。<br/>' +
             '• <strong>階段一（下修）</strong>：臨時目標 = (加碼當下總市值 + 加碼額) × 115%。<br/>' +
-            '• <strong>階段二（回溫定錨）</strong>：站回 10MA 後，標準目標 = (季初本金 + 季中總加碼) × 115%。<br/>' +
-            '• <strong>階段三（BIAS10 &gt; 13%）</strong>：賣出超過標準目標部分＋回收加碼本金買回 00859B，留無成本股。' +
+            '• <strong>階段二（回溫定錨）</strong>：站回 10MA 後，目標 = max(手冊標準目標, (季初本金 + 季中總加碼) × 115%)，不低於主航線。<br/>' +
+            '• <strong>階段三（BIAS10 &gt; 13%）</strong>：賣出超過目標部分＋回收加碼本金買回 00859B，留無成本股。' +
           '</div>' +
           '<div class="manual-section">' +
             '<h3>📊 2026/08 ～ 2031/11 戰略目標表（萬元）</h3>' +
@@ -541,7 +546,6 @@
     return Math.round((currentRem + alreadyAdded) * 100) / 100;
   }
 
-  // 累計水位補齊制：targetCumPct 分別為 0.30 (-12%)、0.80 (-15%)、1.00 (-18%)
   function applyQuickDip(idx, targetCumPct, labelStr) {
     const currentRem = state.bond00859b || 0;
     const rec = getRecord(idx);
@@ -591,6 +595,34 @@
       '• ' + remNote + '\n' +
       '（目標已自動切換為「階段一：大跌臨時目標」）'
     );
+  }
+
+  // 一鍵確認賣出並歸還加碼本金至 00859B 彈藥庫
+  function confirmStage3Return(idx, fromModal) {
+    const rec = getRecord(idx);
+    const principalBack = parseFloat(rec.dipAdded) || 0;
+    const msg = principalBack > 0
+      ? '確定已在券商賣出鎖利，並將加碼本金 ' + principalBack + ' 萬買回 00859B 彈藥庫嗎？\n（確認後 00859B 將自動加回 ' + principalBack + ' 萬，並恢復為「標準軌道」）'
+      : '確定切回「標準軌道」並清空本季加碼狀態嗎？';
+
+    if (!confirm(msg)) return;
+
+    if (principalBack > 0) {
+      state.bond00859b = Math.round(((state.bond00859b || 0) + principalBack) * 100) / 100;
+    }
+    rec.dipAdded = '';
+    rec.dipStartVal = '';
+    rec.initAmmoBase = '';
+    rec.stage = 'normal';
+
+    syncPoolInputs();
+    saveState();
+    render();
+    if (fromModal) renderSearchQuarter();
+
+    if (principalBack > 0) {
+      alert('✅ 已將 ' + principalBack + ' 萬加回 00859B 彈藥庫（目前 00859B 餘額：' + state.bond00859b + ' 萬），本季已恢復為「標準軌道」！');
+    }
   }
 
   function evalEngineADecision(actualStr, target, bias20Str, slope, bias10Str, nextTarget, isQ3_675) {
@@ -657,7 +689,9 @@
         t675 = Math.round(activeTotalTarget * ratio675 * 10) / 10;
         tQld = Math.round(activeTotalTarget * ratioQld * 10) / 10;
       } else if ((rec.stage === 'stage2' || rec.stage === 'stage3') && (midBase > 0 || dipAdd > 0)) {
-        activeTotalTarget = Math.round((midBase + dipAdd) * 1.15 * 10) / 10;
+        // 防呆保護鎖：階段二與階段三的鎖利目標不低於當季手冊標準目標（baseTotalTarget）
+        const vReboundTarget = Math.round((midBase + dipAdd) * 1.15 * 10) / 10;
+        activeTotalTarget = Math.max(baseTotalTarget, vReboundTarget);
         t675 = Math.round(activeTotalTarget * ratio675 * 10) / 10;
         tQld = Math.round(activeTotalTarget * ratioQld * 10) / 10;
       }
@@ -703,7 +737,6 @@
     };
     const stInfo = stageLabels[rec.stage || 'normal'];
 
-    // 累計水位補齊制計算：顯示現在按下去「會補扣多少萬」
     const initBase = getInitialAmmoBase(rec);
     const alreadyAdded = parseFloat(rec.dipAdded) || 0;
     const remBond = state.bond00859b || 0;
@@ -720,9 +753,11 @@
     if (rec.stage === 'stage3' && q.hasAnyActual) {
       const excess = Math.max(0, Math.round((q.actualTotal - q.activeTotalTarget) * 10) / 10);
       const principalBack = parseFloat(rec.dipAdded) || 0;
+      const totalSell = Math.round((excess + principalBack) * 10) / 10;
       stage3Alert =
-        '<div class="pill-sell" style="margin-top:6px;text-align:left;padding:6px 8px;">' +
-          '🔥 <strong>階段三鎖利執行：</strong>賣出超額部分 <strong>' + excess + ' 萬</strong> + 回收加碼本金 <strong>' + principalBack + ' 萬</strong> 買回 00859B，剩餘獲利部位留場內作「無成本股」！' +
+        '<div class="pill-sell" style="margin-top:6px;text-align:left;padding:7px 8px;">' +
+          '🔥 <strong>階段三鎖利執行：</strong>賣出超額部分 <strong>' + excess + ' 萬</strong> + 回收加碼本金 <strong>' + principalBack + ' 萬</strong>（共 <strong>' + totalSell + ' 萬</strong>），將本金買回 00859B，剩餘獲利部位留場內作「無成本股」！' +
+          '<button type="button" class="btn-return-ammo" onclick="confirmStage3Return(' + q.idx + ', ' + modalArg + ')">✅ 確認已賣出，將 ' + principalBack + ' 萬歸還 00859B 並切回標準軌道</button>' +
         '</div>';
     }
 
