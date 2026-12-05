@@ -1,362 +1,1049 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>投資分析系統 - FIFO 先進先出版</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
-    <style>
-        :root { --primary: #3a5fcd; --success: #2e7d32; --warning: #ed6c02; --danger: #d32f2f; --border: #e0e0e0; }
-        body { font-family: -apple-system, sans-serif; background: #f8f9fa; margin: 0; padding-bottom: 70px; color: #2c3e50; }
-        .nav-bar { position: fixed; bottom: 0; width: 100%; height: 65px; background: #fff; display: flex; border-top: 1px solid #ddd; z-index: 100; padding-bottom: env(safe-area-inset-bottom); }
-        .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: #7f8c8d; cursor: pointer; }
-        .nav-item.active { color: var(--primary); font-weight: bold; }
-        .page { display: none; padding: 15px; }
-        .page.active { display: block; }
-        .box { background: #fff; border: 1px solid var(--border); padding: 16px; border-radius: 12px; margin-bottom: 15px; }
-        .box-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: block; }
-        label { display: block; font-size: 13px; color: #7f8c8d; margin: 12px 0 6px 0; font-weight: 600; }
-        input, select { width: 100%; height: 45px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; box-sizing: border-box; background: #fff; -webkit-appearance: none; }
-        .grid-2 { display: flex; gap: 10px; margin-top: 10px; }
-        .grid-2 > div { flex: 1; }
-        .dash-val { font-size: 22px; font-weight: 800; }
-        button { padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; width: 100%; }
-        .btn-main { background: var(--primary); color: #fff; }
-        .btn-sub { background: #f1f2f6; border: 1px solid #ccc; color: #333; }
-        .btn-danger { background: var(--danger); color: #fff; }
-        .chart-container { position: relative; height: 250px; width: 100%; }
-        .item { padding: 12px 0; border-bottom: 1px solid #f1f2f6; display: flex; justify-content: space-between; align-items: center; }
-        .tag { padding: 2px 6px; border-radius: 4px; font-size: 11px; color: #fff; }
-        .tag-buy { background: var(--danger); }
-        .tag-sell { background: var(--success); }
-        .roi-up { color: var(--danger); } .roi-down { color: var(--success); }
-        .type-toggle { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid #ccc; margin-top: 6px; }
-        .type-btn { flex: 1; height: 40px; background: #f1f2f6; color: #333; font-weight: bold; border-radius: 0; text-align: center; line-height: 40px; cursor: pointer; }
-        .type-btn.active-buy { background: var(--danger); color: white; }
-        .type-btn.active-sell { background: var(--success); color: white; }
-        .btn-inline-del { background: none; color: #999; border: 1px solid #ccc; padding: 4px 8px; width: auto; font-size: 11px; border-radius: 4px; margin-left: 10px; font-weight: normal; }
-        .profit-label { font-size: 13px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #eee; display: flex; justify-content: space-between; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>投資戰略導航儀 (00675L + QLD)</title>
+  
+  <!-- 內嵌專屬 SVG App Logo（免外部圖片檔，GitHub Pages 單檔即可顯示圖示） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3ClinearGradient id='line1' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='195' fill='none' stroke='%23334155' stroke-width='3' stroke-dasharray='10 10'/%3E%3Cpath d='M104 356 L192 292 L248 332 L396 144' fill='none' stroke='url(%23line1)' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M104 396 L210 342 L268 364 L396 226' fill='none' stroke='%230ea5e9' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' opacity='0.65'/%3E%3Cpath d='M332 144 L396 144 L396 208' fill='none' stroke='%2338bdf8' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='248' cy='332' r='22' fill='url(%23gold)' stroke='%230f172a' stroke-width='6'/%3E%3Cpath d='M396 86 L403 105 L422 112 L403 119 L396 138 L389 119 L370 112 L389 105 Z' fill='url(%23gold)'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3ClinearGradient id='line1' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='195' fill='none' stroke='%23334155' stroke-width='3' stroke-dasharray='10 10'/%3E%3Cpath d='M104 356 L192 292 L248 332 L396 144' fill='none' stroke='url(%23line1)' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M104 396 L210 342 L268 364 L396 226' fill='none' stroke='%230ea5e9' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' opacity='0.65'/%3E%3Cpath d='M332 144 L396 144 L396 208' fill='none' stroke='%2338bdf8' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='248' cy='332' r='22' fill='url(%23gold)' stroke='%230f172a' stroke-width='6'/%3E%3Cpath d='M396 86 L403 105 L422 112 L403 119 L396 138 L389 119 L370 112 L389 105 Z' fill='url(%23gold)'/%3E%3C/svg%3E" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --buy: #dc2626;
+      --buy-bg: #fef2f2;
+      --sell: #16a34a;
+      --sell-bg: #f0fdf4;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0 auto; padding: 10px; background: var(--bg); color: var(--text);
+      padding-bottom: 48px; max-width: 540px; overflow-x: hidden;
+    }
+    .app-header {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 2px 0 10px 0;
+    }
+    .app-logo-svg {
+      width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+      box-shadow: 0 2px 5px rgba(15,23,42,0.18);
+    }
+    h1 { font-size: 1.08rem; margin: 0; color: #0f172a; letter-spacing: -0.01em; }
+    .card { background: var(--card); border-radius: 12px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(15,23,42,0.06); border: 1px solid rgba(226,232,240,0.8); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; font-weight: 500; }
+    input, select {
+      width: 100%; padding: 7px 8px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.88rem; background: #fff; color: var(--text); min-height: 36px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    /* FIRE 進度條 */
+    .fire-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+    .fire-title { font-size: 0.78rem; font-weight: 700; color: #1e293b; }
+    .fire-pct { font-size: 0.8rem; font-weight: 700; color: var(--primary); }
+    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #1a73e8, #0ea5e9); border-radius: 999px; transition: width 0.3s ease; }
+    .fire-sub { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-top: 5px; }
+
+    /* 統計盒 */
+    .stat-box {
+      background: #f8fafc; border-radius: 8px; padding: 8px 4px; text-align: center; border: 1px solid #e2e8f0;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0;
+    }
+    .stat-label { font-size: 0.68rem; color: var(--muted); margin-bottom: 2px; white-space: nowrap; }
+    .stat-val { font-size: clamp(0.82rem, 3.4vw, 0.96rem); font-weight: 700; color: #0f172a; white-space: nowrap; }
+    .stat-sub { font-size: 0.63rem; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+
+    /* 資金池摘要列 */
+    .pool-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pool-chips { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+    .pool-chip {
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px 6px;
+      font-size: 0.72rem; color: #334155; white-space: nowrap;
+    }
+    .pool-chip strong { color: #0f172a; }
+    .pool-chip.warn { background: var(--warn-bg); border-color: #fde68a; color: #92400e; }
+    .btn-sm {
+      background: #f1f5f9; color: #334155; padding: 6px 9px; border-radius: 7px;
+      font-size: 0.75rem; font-weight: 600; border: 1px solid #cbd5e1; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+    }
+    .collapse-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e2e8f0; }
+    .collapse-body.open { display: block; }
+
+    /* 操作按鈕群 */
+    .btn-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .btn-row-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6px; }
+    .btn-row-sub { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .btn-group button {
+      padding: 9px 4px; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 3px;
+    }
+    .btn-add { background: var(--primary); color: #fff; font-size: 0.86rem !important; }
+    .btn-sop { background: #0d9488; color: #fff; font-size: 0.84rem !important; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+    .btn-del:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+    .btn-chart { background: #0284c7; color: #fff; }
+    .btn-search { background: #1e293b; color: #fff; }
+    .btn-manual { background: #475569; color: #fff; }
+
+    /* 季度執行卡片 */
+    .q-card {
+      background: var(--card); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+      border-left: 4px solid #cbd5e1; box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    .q-card.st-buy { border-left-color: var(--buy); }
+    .q-card.st-sell { border-left-color: var(--sell); }
+    .q-card.st-wait { border-left-color: var(--warn); }
+    .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+    .q-title-wrap { display: flex; align-items: center; gap: 6px; }
+    .q-title { font-weight: 800; font-size: 1rem; color: #0f172a; }
+    .q-badge-stage {
+      font-size: 0.68rem; padding: 2px 6px; border-radius: 5px; font-weight: 700;
+      background: #e0f2fe; color: #0369a1;
+    }
+    .q-badge-stage.s1 { background: #fef2f2; color: #b91c1c; }
+    .q-badge-stage.s2 { background: #fef3c7; color: #b45309; }
+    .q-badge-stage.s3 { background: #dcfce7; color: #15803d; }
+    .q-total-target { font-size: 0.8rem; color: var(--muted); text-align: right; }
+    .q-total-target strong { color: #0f172a; font-size: 0.9rem; }
+
+    /* 雙標的區塊 */
+    .asset-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .asset-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px; }
+    .asset-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .asset-name { font-weight: 700; font-size: 0.82rem; color: #1e293b; }
+    .asset-tgt { font-size: 0.72rem; color: var(--muted); }
+    .asset-tgt strong { color: #0f172a; }
+    .bias-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4px; margin-top: 5px; }
+    .bias-row input, .bias-row select { padding: 4px 5px; font-size: 0.76rem; min-height: 30px; }
+
+    .decision-pill {
+      margin-top: 6px; padding: 5px 6px; border-radius: 6px; font-size: 0.74rem; font-weight: 700;
+      text-align: center; line-height: 1.35;
+    }
+    .pill-buy { background: var(--buy-bg); color: var(--buy); border: 1px solid #fecaca; }
+    .pill-sell { background: var(--sell-bg); color: var(--sell); border: 1px solid #bbf7d0; }
+    .pill-wait { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+    .pill-hold { background: #f1f5f9; color: var(--muted); }
+
+    /* 引擎B 季中加碼與三階段面板 */
+    .eng-b-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 6px; border-top: 1px solid #f1f5f9; font-size: 0.74rem; color: var(--muted);
+    }
+    .eng-b-panel {
+      display: none; margin-top: 8px; padding: 9px; background: #f8fafc;
+      border: 1px solid #cbd5e1; border-radius: 8px;
+    }
+    .eng-b-panel.open { display: block; }
+    .stage-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 6px 0; }
+    .stage-btn {
+      padding: 5px 2px; font-size: 0.68rem; border-radius: 6px; border: 1px solid #cbd5e1;
+      background: #fff; color: #334155; font-weight: 600; cursor: pointer;
+    }
+    .stage-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .quick-dip-row { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+    .dip-chip {
+      padding: 4px 7px; font-size: 0.7rem; border-radius: 5px; border: 1px solid #fecaca;
+      background: #fef2f2; color: #b91c1c; font-weight: 600; cursor: pointer;
+    }
+
+    /* Modal 彈窗 */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15,23,42,0.6); z-index: 999; align-items: center; justify-content: center; padding: 10px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 14px; width: 100%; max-width: 480px; padding: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; }
+    .modal-title { font-weight: 800; font-size: 0.98rem; color: #0f172a; }
+    .btn-close { background: #f1f5f9; color: #334155; padding: 5px 11px; font-size: 0.78rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
+
+    .sop-result {
+      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 10px;
+      margin-top: 10px; font-size: 0.8rem; line-height: 1.55; color: #115e59;
+    }
+    .sop-step { margin-bottom: 4px; }
+    .manual-section { margin-bottom: 12px; font-size: 0.8rem; line-height: 1.55; color: #334155; }
+    .manual-section h3 { font-size: 0.88rem; color: #0f172a; margin: 0 0 5px 0; border-left: 3px solid var(--primary); padding-left: 6px; }
+    .manual-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; margin-top: 6px; }
+    .manual-table th, .manual-table td { border: 1px solid #e2e8f0; padding: 4px 6px; text-align: right; }
+    .manual-table th { background: #f8fafc; text-align: center; }
+    .manual-table td:first-child { text-align: center; font-weight: 600; }
+
+    .chart-scroll-box { display: flex; width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: #fff; }
+    .chart-tooltip {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px;
+      font-size: 0.76rem; color: #334155; margin-top: 8px; text-align: center; min-height: 38px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .backup-btns { display: flex; gap: 6px; margin-top: 6px; }
+    .btn-backup { flex: 1; padding: 7px; border-radius: 7px; font-size: 0.76rem; font-weight: 600; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; }
+    .btn-restore { flex: 1; padding: 7px; border-radius: 7px; font-size: 0.76rem; font-weight: 600; border: none; background: #0f172a; color: #fff; cursor: pointer; }
+    .list-hint { font-size: 0.72rem; color: var(--muted); text-align: center; margin-bottom: 6px; }
+  </style>
 </head>
 <body>
+  <div id="app"></div>
 
-    <div id="page-home" class="page active">
-        <h2 style="text-align:center;">🏠 我的投資首頁</h2>
-        <div class="box" style="border-left: 5px solid var(--primary);">
-            <select id="user-select" onchange="onUserChange()"></select>
-        </div>
-        
-        <div class="box">
-            <div class="grid-2">
-                <div><label>庫存總市值 (現價計算)</label><div id="stat-value" class="dash-val" style="color:var(--primary)">$0</div></div>
-                <div><label>庫存總成本</label><div id="stat-net" class="dash-val">$0</div></div>
-            </div>
-            <div id="stat-roi" style="margin-top:10px; font-weight:bold; font-size: 16px;">未實現: $0 (0%)</div>
-            <div id="stat-realized" class="profit-label">
-                <span>💰 已實現損益 (FIFO 先進先出)</span>
-                <span id="realized-val" style="font-weight:bold;">$0</span>
-            </div>
-        </div>
+<script>
+  const STORAGE_KEY = 'va_dual_engine_v1';
+  const MAX_VISIBLE_QUARTERS = 4;
 
-        <div class="box">
-            <span class="box-title">📊 資產趨勢圖</span>
-            <div class="chart-container"><canvas id="assetChart"></canvas></div>
-        </div>
+  // 手冊內建 2026/08 ~ 2031/11 目標表 (單位：台幣萬元)
+  const PRESET_SCHEDULE = [
+    { ym: '2026/08', t675: 596, tQld: 150 },
+    { ym: '2026/11', t675: 686, tQld: 200 },
+    { ym: '2027/02', t675: 789, tQld: 250 },
+    { ym: '2027/05', t675: 908, tQld: 300 },
+    { ym: '2027/08', t675: 1045, tQld: 350 },
+    { ym: '2027/11', t675: 1202, tQld: 400 },
+    { ym: '2028/02', t675: 1383, tQld: 500 },
+    { ym: '2028/05', t675: 1591, tQld: 600 },
+    { ym: '2028/08', t675: 1830, tQld: 700 },
+    { ym: '2028/11', t675: 2105, tQld: 850 },
+    { ym: '2029/02', t675: 2420, tQld: 1000 },
+    { ym: '2029/05', t675: 2760, tQld: 1200 },
+    { ym: '2029/08', t675: 3174, tQld: 1400 },
+    { ym: '2029/11', t675: 3650, tQld: 1650 },
+    { ym: '2030/02', t675: 4198, tQld: 1950 },
+    { ym: '2030/05', t675: 4828, tQld: 2300 },
+    { ym: '2030/08', t675: 5552, tQld: 2700 },
+    { ym: '2030/11', t675: 6385, tQld: 3150 },
+    { ym: '2031/02', t675: 7343, tQld: 3650 },
+    { ym: '2031/05', t675: 8445, tQld: 4200 },
+    { ym: '2031/08', t675: 9712, tQld: 4850 },
+    { ym: '2031/11', t675: 11200, tQld: 5600 }
+  ];
 
-        <div class="box">
-            <span class="box-title">➕ 快速新增交易</span>
-            <label>交易類型</label>
-            <div class="type-toggle">
-                <div id="toggle-buy" class="type-btn active-buy" onclick="setTxType('BUY')">買進 (BUY)</div>
-                <div id="toggle-sell" class="type-btn" onclick="setTxType('SELL')">賣出 (SELL)</div>
-            </div>
-            <input type="hidden" id="f-type" value="BUY">
-            <label>標的</label><input type="text" id="f-target" placeholder="例如: 00675L" style="text-transform: uppercase;">
-            <label>日期</label><input type="date" id="f-date">
-            <div class="grid-2">
-                <div><label>股數</label><input type="number" id="f-shares" inputmode="decimal" placeholder="0"></div>
-                <div><label>總金額</label><input type="number" id="f-amount" inputmode="decimal" placeholder="0"></div>
-            </div>
-            <button class="btn-main" style="margin-top:15px;" onclick="quickSave()">儲存交易紀錄</button>
-        </div>
-    </div>
+  let state = {
+    poolsOpen: false,
+    ileo: 12,           // 一銀 iLEO 現金水庫 (萬)，目標鎖定 12 萬
+    bond00859b: 0,      // 00859B 彈藥庫餘額 (萬)
+    vtPool: 0,          // VT 溢流資金池 (萬)
+    bonusPool: 0,       // 可動用獎金池 (萬)
+    quartersCount: 2,   // 預設載入 2026/08 與 2026/11
+    records: {},        // key: 0, 1, 2...
+    openEngB: {}        // 記錄哪張卡片展開了引擎 B
+  };
 
-    <div id="page-history" class="page">
-        <h2 style="text-align:center;">📜 歷史管理</h2>
-        <div class="box" style="background:#fffdf9; border-left:5px solid var(--warning);">
-            <span class="box-title" style="color:var(--warning);">🕒 歷史點位資產補錄</span>
-            <label>選擇歷史日期</label>
-            <input type="date" id="sync-history-date" onchange="renderSyncPrices()">
-            <div id="sync-price-list" style="margin-top:10px;"></div>
-            <button class="btn-main" style="background:var(--warning); margin-top:10px;" onclick="saveHistoryPoint()">💾 儲存該日歷史快照</button>
-        </div>
-        <div class="box">
-            <span class="box-title">📋 交易明細</span>
-            <div id="records-list"></div>
-        </div>
-    </div>
+  let computedQuarters = [];
 
-    <div id="page-settings" class="page">
-        <h2 style="text-align:center;">⚙️ 系統設定</h2>
-        <div class="box">
-            <span class="box-title">👤 帳戶管理</span>
-            <div class="grid-2" style="margin-bottom: 12px;">
-                <input type="text" id="new-user-name" placeholder="輸入帳戶名稱" style="flex: 2;">
-                <button class="btn-main" onclick="addUser()" style="flex: 1; height: 45px;">新增</button>
-            </div>
-            <div id="user-management-list"></div>
-        </div>
-        <div class="box">
-            <span class="box-title">💾 資料管理</span>
-            <button onclick="exportData()" class="btn-sub" style="margin-bottom:10px;">📤 匯出備份 (JSON)</button>
-            <button onclick="document.getElementById('importFile').click()" class="btn-sub">📥 匯入資料 (JSON)</button>
-            <input type="file" id="importFile" style="display:none" onchange="importData(event)">
-        </div>
-    </div>
+  function getQuarterMeta(idx) {
+    if (idx < PRESET_SCHEDULE.length) {
+      return PRESET_SCHEDULE[idx];
+    }
+    const lastPreset = PRESET_SCHEDULE[PRESET_SCHEDULE.length - 1];
+    const extraSteps = idx - (PRESET_SCHEDULE.length - 1);
+    const totalMonths = (2031 * 12 + 10) + extraSteps * 3;
+    const y = Math.floor(totalMonths / 12);
+    const m = (totalMonths % 12) + 1;
+    const ym = y + '/' + (m < 10 ? '0' + m : m);
+    const factor = Math.pow(1.15, extraSteps);
+    return {
+      ym: ym,
+      t675: Math.round(lastPreset.t675 * factor),
+      tQld: Math.round(lastPreset.tQld * factor)
+    };
+  }
 
-    <div class="nav-bar">
-        <div class="nav-item active" onclick="switchPage('home', this)">首頁</div>
-        <div class="nav-item" onclick="switchPage('history', this)">歷史</div>
-        <div class="nav-item" onclick="switchPage('settings', this)">設定</div>
-    </div>
+  function buildAppLayout() {
+    const logoSvg =
+      '<svg class="app-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+        '<defs>' +
+          '<linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>' +
+          '<linearGradient id="hline" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>' +
+          '<linearGradient id="hgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>' +
+        '</defs>' +
+        '<rect width="512" height="512" rx="112" fill="url(#hbg)"/>' +
+        '<circle cx="256" cy="256" r="195" fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="12 12"/>' +
+        '<path d="M104 356 L192 292 L248 332 L396 144" fill="none" stroke="url(#hline)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M104 396 L210 342 L268 364 L396 226" fill="none" stroke="#0ea5e9" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>' +
+        '<path d="M332 144 L396 144 L396 208" fill="none" stroke="#38bdf8" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="248" cy="332" r="24" fill="url(#hgold)" stroke="#0f172a" stroke-width="6"/>' +
+        '<path d="M396 82 L404 104 L426 112 L404 120 L396 142 L388 120 L366 112 L388 104 Z" fill="url(#hgold)"/>' +
+      '</svg>';
 
-    <script>
-        function getStore(key) { return JSON.parse(localStorage.getItem('v12_'+key) || localStorage.getItem('v11_'+key) || 'null'); }
-        var records = getStore('recs') || [];
-        var marketPrices = getStore('prices') || {}; 
-        var assetHistory = getStore('hist') || {};   
-        var users = getStore('users') || ['預設帳戶'];
-        var chartInstance = null;
+    document.getElementById('app').innerHTML =
+      '<div class="app-header">' + logoSvg + '<h1>投資戰略導航儀 (00675L + QLD)</h1></div>' +
 
-        function saveAll() {
-            localStorage.setItem('v12_recs', JSON.stringify(records));
-            localStorage.setItem('v12_prices', JSON.stringify(marketPrices));
-            localStorage.setItem('v12_hist', JSON.stringify(assetHistory));
-            localStorage.setItem('v12_users', JSON.stringify(users));
+      // 1. 5000萬 FIRE 進度與總覽卡片
+      '<div class="card" style="padding:10px 12px;">' +
+        '<div class="fire-header">' +
+          '<span class="fire-title">🎯 5,000 萬停投獎金 / 5%提領門檻</span>' +
+          '<span class="fire-pct" id="firePctText">0.0%</span>' +
+        '</div>' +
+        '<div class="progress-track"><div class="progress-fill" id="fireBarFill" style="width:0%;"></div></div>' +
+        '<div class="fire-sub">' +
+          '<span id="totalNetAssetText">總投資資產：0 萬</span>' +
+          '<span>達標後年領 5% (上限750萬)</span>' +
+        '</div>' +
+        '<div class="grid-3" style="margin-top:8px;">' +
+          '<div class="stat-box"><div class="stat-label">本季雙標的目標</div><div class="stat-val" id="statTarget">746 萬</div><div class="stat-sub" id="statTargetSub">596 + 150 萬</div></div>' +
+          '<div class="stat-box"><div class="stat-label">最新雙標的市值</div><div class="stat-val" id="statActual">-</div><div class="stat-sub" id="statActualSub">待輸入市值</div></div>' +
+          '<div class="stat-box"><div class="stat-label">彈藥庫+備用池</div><div class="stat-val" id="statAmmo">0 萬</div><div class="stat-sub" id="statAmmoSub">00859B + VT + 獎金</div></div>' +
+        '</div>' +
+      '</div>' +
+
+      // 2. 資金水庫與備份折疊面板
+      '<div class="card" style="padding:9px 12px;">' +
+        '<div class="pool-bar">' +
+          '<div class="pool-chips" id="poolChips"></div>' +
+          '<button type="button" class="btn-sm" id="togglePoolBtn" onclick="togglePools()">💧 資金池</button>' +
+        '</div>' +
+        '<div class="collapse-body" id="poolsBody">' +
+          '<div class="grid-4" style="margin-bottom:8px;">' +
+            '<div><label>iLEO命脈(萬)</label><input type="number" step="0.1" id="inpIleo" oninput="savePools()" /></div>' +
+            '<div><label>00859B彈藥</label><input type="number" step="0.1" id="inpBond" oninput="savePools()" /></div>' +
+            '<div><label>VT溢流池</label><input type="number" step="0.1" id="inpVt" oninput="savePools()" /></div>' +
+            '<div><label>可動用獎金</label><input type="number" step="0.1" id="inpBonus" oninput="savePools()" /></div>' +
+          '</div>' +
+          '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:8px;">※ 一銀 iLEO 需鎖定 12 萬（每月 6 號扣繳房信貸命脈）；00859B 專供引擎 B 季中加碼。</div>' +
+          '<input type="text" id="backupText" placeholder="備份碼區：按複製產生，或貼上後按還原" style="font-size:0.74rem;" />' +
+          '<div class="backup-btns">' +
+            '<button type="button" class="btn-backup" onclick="exportBackup()">📤 複製備份碼</button>' +
+            '<button type="button" class="btn-restore" onclick="importBackup()">📥 還原紀錄</button>' +
+            '<button type="button" class="btn-backup" style="color:#b91c1c;border-color:#fecaca;" onclick="resetAll()">⚠️ 重置</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      // 3. 操作按鈕列
+      '<div class="btn-group">' +
+        '<div class="btn-row-top">' +
+          '<button type="button" class="btn-add" id="btnAddQuarter" onclick="addNextQuarter()">+ 新增下一季</button>' +
+          '<button type="button" class="btn-sop" onclick="openSopModal()">💧 資金調度 SOP</button>' +
+        '</div>' +
+        '<div class="btn-row-sub">' +
+          '<button type="button" class="btn-del" id="btnDelQuarter" onclick="removeLatestQuarter()">↩️ 刪最新</button>' +
+          '<button type="button" class="btn-chart" onclick="openChartModal()">📈 走勢圖</button>' +
+          '<button type="button" class="btn-search" onclick="openSearchModal()">🔍 歷史季</button>' +
+          '<button type="button" class="btn-manual" onclick="openManualModal()">📖 手冊表</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div id="listHint" class="list-hint"></div>' +
+      '<div id="quarterListContainer"></div>' +
+
+      // Modal 1: 資金調度 SOP 精靈
+      '<div id="sopModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'sopModal\')">' +
+        '<div class="modal-box">' +
+          '<div class="modal-header"><span class="modal-title">💧 資金調度 SOP 執行精靈</span><button type="button" class="btn-close" onclick="closeModal(\'sopModal\')">關閉</button></div>' +
+          '<div class="grid-2" style="margin-bottom:8px;">' +
+            '<div><label>調度情境</label>' +
+              '<select id="sopScenario" onchange="renderSopCalc()">' +
+                '<option value="bonus">1. 領獎金日分配 (2/4/7/10月)</option>' +
+                '<option value="q8">2. 每季 8 號 115% 補位檢查</option>' +
+              '</select>' +
+            '</div>' +
+            '<div><label id="sopAmtLabel">本次領取獎金 (萬元)</label><input type="number" step="0.1" id="sopAmount" value="30" oninput="renderSopCalc()" /></div>' +
+          '</div>' +
+          '<div style="font-size:0.72rem;color:var(--muted);">系統將自動讀取最新一季的 00675L / QLD 缺口，以及您目前的 iLEO、獎金池與 VT 餘額進行試算：</div>' +
+          '<div id="sopResultBox" class="sop-result"></div>' +
+          '<button type="button" class="btn-sop" style="width:100%;margin-top:10px;padding:10px;border:none;border-radius:8px;font-weight:700;cursor:pointer;" onclick="applySopToPools()">✅ 確認執行並自動更新資金池餘額</button>' +
+        '</div>' +
+      '</div>' +
+
+      // Modal 2: 歷史走勢圖
+      '<div id="chartModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'chartModal\')">' +
+        '<div class="modal-box">' +
+          '<div class="modal-header"><span class="modal-title">📈 雙標的總市值 vs 戰略目標走勢</span><button type="button" class="btn-close" onclick="closeModal(\'chartModal\')">關閉</button></div>' +
+          '<div style="display:flex;justify-content:center;gap:14px;font-size:0.74rem;margin-bottom:8px;">' +
+            '<span><strong style="color:#1a73e8;">━</strong> 實際總市值</span>' +
+            '<span><strong style="color:#94a3b8;">┄</strong> 戰略目標軌道</span>' +
+          '</div>' +
+          '<div id="chartWrapper" class="chart-scroll-box"></div>' +
+          '<div id="chartTooltip" class="chart-tooltip">左右滑動圖表，點擊圓點查看該季明細</div>' +
+        '</div>' +
+      '</div>' +
+
+      // Modal 3: 查詢/編輯歷史季度
+      '<div id="searchModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'searchModal\')">' +
+        '<div class="modal-box">' +
+          '<div class="modal-header"><span class="modal-title">🔍 查詢 / 修改歷史季度</span><button type="button" class="btn-close" onclick="closeModal(\'searchModal\')">關閉</button></div>' +
+          '<div style="margin-bottom:10px;"><label>選擇執行季度</label><select id="searchSelect" onchange="renderSearchQuarter()"></select></div>' +
+          '<div id="searchDetailBox"></div>' +
+        '</div>' +
+      '</div>' +
+
+      // Modal 4: 戰略手冊與 2026-2031 目標表
+      '<div id="manualModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'manualModal\')">' +
+        '<div class="modal-box">' +
+          '<div class="modal-header"><span class="modal-title">📖 投資戰略手冊速查</span><button type="button" class="btn-close" onclick="closeModal(\'manualModal\')">關閉</button></div>' +
+          '<div class="manual-section">' +
+            '<h3>⚔️ 引擎 A（每季 2/5/8/11 月 8 號）</h3>' +
+            '• <strong>BIAS20 &lt; 5%</strong>：直接補進至目標市值。<br/>' +
+            '• <strong>BIAS20 5%～10%</strong>：斜率向上直接買；斜率向下等回穩。<br/>' +
+            '• <strong>BIAS20 &gt; 10%</strong>：暫停買進，等待回穩。<br/>' +
+            '• <strong>季初鎖利</strong>：達目標×115%（Q3 00675L 為目標×120%）鎖利。<br/>' +
+            '• <strong>季中鎖利</strong>：市值 &gt; 下一季目標 且 BIAS10 &gt; 13%，停利至下一季目標（下一季前兩週不執行）。' +
+          '</div>' +
+          '<div class="manual-section">' +
+            '<h3>⚡ 引擎 B（季中加碼與 V 轉三階段）</h3>' +
+            '• <strong>快跌乖離（00859B 彈藥比例）</strong>：-12% 買 30%、-15% 買 50%、-18% 買 20%（雙達 -15% 維持 4:1）。<br/>' +
+            '• <strong>緩跌價格</strong>：較本季基準點每跌 10%，買入彈藥庫 10%。<br/>' +
+            '• <strong>階段一（下修）</strong>：臨時目標 = (加碼當下總市值 + 加碼額) × 115%。<br/>' +
+            '• <strong>階段二（回溫定錨）</strong>：站回 10MA 後，標準目標 = (季初本金 + 季中總加碼) × 115%。<br/>' +
+            '• <strong>階段三（BIAS10 &gt; 13%）</strong>：賣出超過標準目標部分＋回收加碼本金買回 00859B，留無成本股。' +
+          '</div>' +
+          '<div class="manual-section">' +
+            '<h3>📊 2026/08 ～ 2031/11 戰略目標表（萬元）</h3>' +
+            '<table class="manual-table"><thead><tr><th>季度</th><th>00675L</th><th>QLD</th><th>總目標</th></tr></thead><tbody id="manualTableBody"></tbody></table>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('manualTableBody').innerHTML = PRESET_SCHEDULE.map(function(row) {
+      return '<tr><td>' + row.ym + '</td><td>' + row.t675.toLocaleString() + '</td><td>' + row.tQld.toLocaleString() + '</td><td><strong>' + (row.t675 + row.tQld).toLocaleString() + '</strong></td></tr>';
+    }).join('');
+  }
+
+  function loadState() {
+    buildAppLayout();
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        state = Object.assign({}, state, JSON.parse(saved));
+      } catch (e) {}
+    }
+    syncPoolInputs();
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function syncPoolInputs() {
+    document.getElementById('inpIleo').value = state.ileo;
+    document.getElementById('inpBond').value = state.bond00859b;
+    document.getElementById('inpVt').value = state.vtPool;
+    document.getElementById('inpBonus').value = state.bonusPool;
+    const body = document.getElementById('poolsBody');
+    const btn = document.getElementById('togglePoolBtn');
+    if (state.poolsOpen) {
+      body.classList.add('open');
+      btn.innerText = '▲ 收合';
+    } else {
+      body.classList.remove('open');
+      btn.innerText = '💧 資金池';
+    }
+  }
+
+  function togglePools() {
+    state.poolsOpen = !state.poolsOpen;
+    saveState();
+    syncPoolInputs();
+  }
+
+  function savePools() {
+    state.ileo = parseFloat(document.getElementById('inpIleo').value) || 0;
+    state.bond00859b = parseFloat(document.getElementById('inpBond').value) || 0;
+    state.vtPool = parseFloat(document.getElementById('inpVt').value) || 0;
+    state.bonusPool = parseFloat(document.getElementById('inpBonus').value) || 0;
+    saveState();
+    render();
+  }
+
+  function getRecord(idx) {
+    if (!state.records[idx]) {
+      state.records[idx] = {
+        a675: '',
+        aQld: '',
+        b20_675: '',
+        slope675: 'up',
+        b20_qld: '',
+        slopeQld: 'up',
+        b10_675: '',
+        b10_qld: '',
+        stage: 'normal',
+        dipStartVal: '',
+        dipAdded: '',
+        midBaseVal: ''
+      };
+    }
+    return state.records[idx];
+  }
+
+  function updateRecField(idx, field, val, fromModal) {
+    const rec = getRecord(idx);
+    rec[field] = val;
+    saveState();
+    render();
+    if (fromModal) renderSearchQuarter();
+  }
+
+  function toggleEngB(idx) {
+    state.openEngB[idx] = !state.openEngB[idx];
+    saveState();
+    render();
+  }
+
+  function applyQuickDip(idx, pct) {
+    const ammo = state.bond00859b || 0;
+    if (ammo <= 0) {
+      alert('目前 00859B 彈藥庫餘額為 0 萬，請先在上方「💧 資金池」輸入彈藥庫金額！');
+      return;
+    }
+    const addAmt = Math.round(ammo * pct * 10) / 10;
+    const rec = getRecord(idx);
+    const curTotal = (parseFloat(rec.a675) || 0) + (parseFloat(rec.aQld) || 0);
+    if (!rec.midBaseVal && curTotal > 0) {
+      rec.midBaseVal = curTotal;
+    }
+    if (!rec.dipStartVal && curTotal > 0) {
+      rec.dipStartVal = curTotal;
+    }
+    rec.dipAdded = Math.round(((parseFloat(rec.dipAdded) || 0) + addAmt) * 10) / 10;
+    rec.stage = 'stage1';
+    state.bond00859b = Math.max(0, Math.round((ammo - addAmt) * 10) / 10);
+    syncPoolInputs();
+    saveState();
+    render();
+    alert('⚡ 已試算並扣除 00859B 彈藥 ' + addAmt + ' 萬！\n目標已自動切換為「階段一：大跌臨時目標（下修）」。\n（若 00675L 與 QLD 同時達 -15%，請依手冊維持 4:1 買進）');
+  }
+
+  function evalEngineADecision(actualStr, target, bias20Str, slope, bias10Str, nextTarget, isQ3_675) {
+    if (actualStr === '' || actualStr === null || isNaN(parseFloat(actualStr))) {
+      return { status: 'hold', text: '待輸入實際市值', diff: 0 };
+    }
+    const actual = parseFloat(actualStr);
+    const diff = Math.round((target - actual) * 10) / 10;
+    const b20 = bias20Str !== '' && !isNaN(parseFloat(bias20Str)) ? parseFloat(bias20Str) : null;
+    const b10 = bias10Str !== '' && !isNaN(parseFloat(bias10Str)) ? parseFloat(bias10Str) : null;
+
+    const initTakeProfitMult = isQ3_675 ? 1.20 : 1.15;
+    const initTakeProfitLine = Math.round(target * initTakeProfitMult * 10) / 10;
+    if (actual >= initTakeProfitLine) {
+      const sellAmt = Math.round((actual - target) * 10) / 10;
+      return { status: 'sell', text: '🎯 達季初鎖利線(' + (isQ3_675 ? '120%' : '115%') + ')：賣出 ' + sellAmt + ' 萬', diff: -sellAmt };
+    }
+
+    if (nextTarget && actual > nextTarget && b10 !== null && b10 > 13) {
+      const sellAmt = Math.round((actual - nextTarget) * 10) / 10;
+      return { status: 'sell', text: '🔥 季中鎖利(BIAS10>13%)：停利 ' + sellAmt + ' 萬至下季目標', diff: -sellAmt };
+    }
+
+    if (diff > 0.05) {
+      if (b20 === null) {
+        return { status: 'buy', text: '缺口 +' + diff + ' 萬 (請填BIAS20確認)', diff: diff };
+      }
+      if (b20 < 5) {
+        return { status: 'buy', text: '✅ BIAS20<5%：直接買進 +' + diff + ' 萬', diff: diff };
+      }
+      if (b20 >= 5 && b20 <= 10) {
+        if (slope === 'up') {
+          return { status: 'buy', text: '📈 5~10%斜率向上：買進 +' + diff + ' 萬', diff: diff };
+        } else {
+          return { status: 'wait', text: '⏸️ 5~10%斜率向下：等回穩 (缺' + diff + '萬)', diff: 0 };
         }
+      }
+      return { status: 'wait', text: '⏸️ BIAS20>10%：暫緩等回穩 (缺' + diff + '萬)', diff: 0 };
+    }
 
-        // FIFO 計算核心函數
-        function calculateFIFO(user, untilDate = '9999-12-31') {
-            var sortedRecs = records
-                .filter(r => r.user === user && r.date <= untilDate)
-                .sort((a, b) => new Date(a.date) - new Date(b.date));
+    return { status: 'hold', text: '✨ 高於目標 +' + Math.abs(diff) + ' 萬 (續抱待鎖利)', diff: 0 };
+  }
 
-            var inventory = {}; // 存放每一筆買進的隊列
-            var realizedProfit = 0;
+  function calculateAll() {
+    computedQuarters = [];
+    for (let i = 0; i < state.quartersCount; i++) {
+      const meta = getQuarterMeta(i);
+      const nextMeta = getQuarterMeta(i + 1);
+      const rec = getRecord(i);
+      const baseTotalTarget = meta.t675 + meta.tQld;
+      const ratio675 = meta.t675 / baseTotalTarget;
+      const ratioQld = meta.tQld / baseTotalTarget;
 
-            sortedRecs.forEach(r => {
-                if (!inventory[r.target]) inventory[r.target] = [];
+      let activeTotalTarget = baseTotalTarget;
+      let t675 = meta.t675;
+      let tQld = meta.tQld;
 
-                if (r.type === 'SELL') {
-                    let sharesToSell = r.shares;
-                    let sellPrice = r.amount / r.shares;
-                    
-                    // 加入微小閾值防止浮點數碎股誤差造成的死鎖
-                    while (sharesToSell > 0.00001 && inventory[r.target].length > 0) {
-                        let firstBatch = inventory[r.target][0];
-                        if (firstBatch.shares <= sharesToSell) {
-                            realizedProfit += (sellPrice - firstBatch.costPerShare) * firstBatch.shares;
-                            sharesToSell -= firstBatch.shares;
-                            inventory[r.target].shift(); 
-                        } else {
-                            realizedProfit += (sellPrice - firstBatch.costPerShare) * sharesToSell;
-                            firstBatch.shares -= sharesToSell;
-                            sharesToSell = 0;
-                        }
-                    }
-                } else {
-                    inventory[r.target].push({
-                        shares: r.shares,
-                        costPerShare: r.amount / r.shares
-                    });
-                }
-            });
+      const dipStart = parseFloat(rec.dipStartVal) || 0;
+      const dipAdd = parseFloat(rec.dipAdded) || 0;
+      const midBase = parseFloat(rec.midBaseVal) || 0;
 
-            var currentPortfolio = {};
-            for (let target in inventory) {
-                let totalShares = 0;
-                let totalCost = 0;
-                inventory[target].forEach(batch => {
-                    totalShares += batch.shares;
-                    totalCost += batch.shares * batch.costPerShare;
-                });
-                if (totalShares > 0.00001) {
-                    currentPortfolio[target] = {
-                        shares: totalShares,
-                        avgCost: totalCost / totalShares 
-                    };
-                }
-            }
+      if (rec.stage === 'stage1' && (dipStart > 0 || dipAdd > 0)) {
+        activeTotalTarget = Math.round((dipStart + dipAdd) * 1.15 * 10) / 10;
+        t675 = Math.round(activeTotalTarget * ratio675 * 10) / 10;
+        tQld = Math.round(activeTotalTarget * ratioQld * 10) / 10;
+      } else if ((rec.stage === 'stage2' || rec.stage === 'stage3') && (midBase > 0 || dipAdd > 0)) {
+        activeTotalTarget = Math.round((midBase + dipAdd) * 1.15 * 10) / 10;
+        t675 = Math.round(activeTotalTarget * ratio675 * 10) / 10;
+        tQld = Math.round(activeTotalTarget * ratioQld * 10) / 10;
+      }
 
-            return { currentPortfolio, realizedProfit };
-        }
+      const isQ3 = meta.ym.endsWith('/08');
+      const dec675 = evalEngineADecision(rec.a675, t675, rec.b20_675, rec.slope675, rec.b10_675, nextMeta.t675, isQ3);
+      const decQld = evalEngineADecision(rec.aQld, tQld, rec.b20_qld, rec.slopeQld, rec.b10_qld, nextMeta.tQld, false);
 
-        function render() {
-            var user = document.getElementById('user-select').value;
-            if(!user) return;
-            var prs = marketPrices[user] || {};
-            
-            var result = calculateFIFO(user);
-            var port = result.currentPortfolio;
-            var realizedProfit = result.realizedProfit;
+      const has675 = rec.a675 !== '' && !isNaN(parseFloat(rec.a675));
+      const hasQld = rec.aQld !== '' && !isNaN(parseFloat(rec.aQld));
+      const actualTotal = (has675 ? parseFloat(rec.a675) : 0) + (hasQld ? parseFloat(rec.aQld) : 0);
 
-            var tCost = 0; var tValue = 0;
-            for(var c in port) {
-                tCost += port[c].shares * port[c].avgCost;
-                tValue += port[c].shares * (prs[c] || 0);
-            }
+      computedQuarters.push({
+        idx: i,
+        ym: meta.ym,
+        baseTotalTarget: baseTotalTarget,
+        activeTotalTarget: activeTotalTarget,
+        t675: t675,
+        tQld: tQld,
+        rec: rec,
+        dec675: dec675,
+        decQld: decQld,
+        hasAnyActual: has675 || hasQld,
+        actualTotal: Math.round(actualTotal * 10) / 10
+      });
+    }
+  }
 
-            document.getElementById('stat-net').innerText = '$' + Math.round(tCost).toLocaleString();
-            document.getElementById('stat-value').innerText = '$' + Math.round(tValue).toLocaleString();
-            document.getElementById('realized-val').innerText = '$' + Math.round(realizedProfit).toLocaleString();
-            document.getElementById('realized-val').style.color = realizedProfit >= 0 ? 'var(--danger)' : 'var(--success)';
-            
-            var roi = tValue - tCost;
-            var per = tCost > 0 ? (roi/tCost*100).toFixed(2) : '0';
-            document.getElementById('stat-roi').innerText = `未實現: ${roi>=0?'+':''}${Math.round(roi).toLocaleString()} (${per}%)`;
-            document.getElementById('stat-roi').className = roi >= 0 ? 'roi-up' : 'roi-down';
-            
-            drawChart(user);
-        }
+  function buildQuarterCardHtml(q, fromModal) {
+    const rec = q.rec;
+    const modalArg = fromModal ? 'true' : 'false';
 
-        function drawChart(user) {
-            var ctx = document.getElementById('assetChart').getContext('2d');
-            var rawData = assetHistory[user] || [];
-            var cleanData = rawData.filter(h => new Date(h.date).getFullYear() > 2000).sort((a, b) => new Date(a.date) - new Date(b.date));
-            if (chartInstance) chartInstance.destroy();
-            if (cleanData.length === 0) return;
-            chartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    datasets: [
-                        { label: '市值', data: cleanData.map(h => ({x:h.date, y:h.value})), borderColor: '#3a5fcd', backgroundColor: 'rgba(58,95,205,0.1)', fill: true, tension: 0.3 },
-                        { label: '成本', data: cleanData.map(h => ({x:h.date, y:h.cost})), borderColor: '#999', borderDash: [5,5], tension: 0 }
-                    ]
-                },
-                options: { 
-                    responsive: true, maintainAspectRatio: false,
-                    scales: { 
-                        x: { type: 'time', time: { unit: 'month' }, min: cleanData[0].date },
-                        y: { beginAtZero: false }
-                    },
-                    plugins: { legend: { position: 'bottom' } }
-                }
-            });
-        }
+    let cardSt = '';
+    if (q.dec675.status === 'buy' || q.decQld.status === 'buy') cardSt = 'st-buy';
+    else if (q.dec675.status === 'sell' || q.decQld.status === 'sell') cardSt = 'st-sell';
+    else if (q.dec675.status === 'wait' || q.decQld.status === 'wait') cardSt = 'st-wait';
 
-        function init() {
-            records.forEach(r => { if(!r.type || r.type === 'deposit') r.type = 'BUY'; });
-            saveAll();
-            updateUserDropdown();
-            render();
-            document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
-            document.getElementById('sync-history-date').value = new Date().toISOString().split('T')[0];
-        }
+    const stageLabels = {
+      normal: { text: '主航線 115%', cls: '' },
+      stage1: { text: '階段一：臨時下修目標', cls: 's1' },
+      stage2: { text: '階段二：回溫標準目標', cls: 's2' },
+      stage3: { text: '階段三：BIAS10>13%控盤', cls: 's3' }
+    };
+    const stInfo = stageLabels[rec.stage || 'normal'];
 
-        function setTxType(type) {
-            document.getElementById('f-type').value = type;
-            document.getElementById('toggle-buy').className = 'type-btn' + (type === 'BUY' ? ' active-buy' : '');
-            document.getElementById('toggle-sell').className = 'type-btn' + (type === 'SELL' ? ' active-sell' : '');
-        }
+    let stage3Alert = '';
+    if (rec.stage === 'stage3' && q.hasAnyActual) {
+      const excess = Math.max(0, Math.round((q.actualTotal - q.activeTotalTarget) * 10) / 10);
+      const principalBack = parseFloat(rec.dipAdded) || 0;
+      stage3Alert =
+        '<div class="pill-sell" style="margin-top:6px;text-align:left;padding:6px 8px;">' +
+          '🔥 <strong>階段三鎖利執行：</strong>賣出超額部分 <strong>' + excess + ' 萬</strong> + 回收加碼本金 <strong>' + principalBack + ' 萬</strong> 買回 00859B，剩餘獲利部位留場內作「無成本股」！' +
+        '</div>';
+    }
 
-        function quickSave() {
-            var user = document.getElementById('user-select').value;
-            if(!user) return alert('請先前往設定建立帳戶');
-            var type = document.getElementById('f-type').value;
-            var target = document.getElementById('f-target').value.toUpperCase().trim();
-            var date = document.getElementById('f-date').value;
-            var shares = parseFloat(document.getElementById('f-shares').value);
-            var amount = parseFloat(document.getElementById('f-amount').value);
-            if(!target || isNaN(shares) || isNaN(amount)) return alert('請填寫完整');
-            records.push({ user, type, target, date, shares, amount });
-            saveAll(); render(); alert('儲存成功');
-            document.getElementById('f-target').value = '';
-            document.getElementById('f-shares').value = '';
-            document.getElementById('f-amount').value = '';
-        }
+    const isEngBOpen = fromModal || !!state.openEngB[q.idx];
 
-        function renderHistoryList() {
-            var user = document.getElementById('user-select').value;
-            var list = document.getElementById('records-list');
-            list.innerHTML = '';
-            var indexedRecs = records.map((r, index) => ({ r, index }));
-            var filtered = indexedRecs.filter(item => item.r.user === user).sort((a,b) => new Date(b.r.date) - new Date(a.r.date));
-            filtered.forEach(item => {
-                var r = item.r;
-                var type = r.type === 'SELL' ? 'SELL' : 'BUY';
-                list.innerHTML += `<div class="item">
-                    <div><span class="tag ${type==='BUY'?'tag-buy':'tag-sell'}">${type==='BUY'?'買進':'賣出'} · ${r.target}</span> <small>${r.date}</small>
-                    <button class="btn-inline-del" onclick="deleteRecord(${item.index})">🗑️</button></div>
-                    <div style="text-align:right;"><b>$${Math.round(r.amount).toLocaleString()}</b><br><small>${r.shares.toLocaleString()} 股</small></div>
-                </div>`;
-            });
-        }
+    return (
+      '<div class="q-card ' + cardSt + '" style="' + (fromModal ? 'margin-bottom:0;' : '') + '">' +
+        '<div class="q-header">' +
+          '<div class="q-title-wrap">' +
+            '<span class="q-title">📅 ' + q.ym + '/08</span>' +
+            '<span class="q-badge-stage ' + stInfo.cls + '">' + stInfo.text + '</span>' +
+          '</div>' +
+          '<div class="q-total-target">總目標 <strong>' + q.activeTotalTarget + ' 萬</strong></div>' +
+        '</div>' +
 
-        function deleteRecord(index) { if(confirm('確定刪除？')) { records.splice(index, 1); saveAll(); render(); renderHistoryList(); } }
-        function switchPage(p, el) {
-            document.querySelectorAll('.page').forEach(pg => pg.classList.remove('active'));
-            document.getElementById('page-' + p).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            el.classList.add('active');
-            if(p === 'home') render();
-            if(p === 'history') { renderHistoryList(); renderSyncPrices(); }
-            if(p === 'settings') renderSettingsUsers();
-        }
-        function updateUserDropdown() { document.getElementById('user-select').innerHTML = users.map(u => `<option value="${u}">${u}</option>`).join(''); }
-        function renderSettingsUsers() { document.getElementById('user-management-list').innerHTML = users.map(u => `<div class="item"><span>${u}</span><button class="btn-danger" style="width:auto;padding:5px 10px;" onclick="deleteUser('${u}')">刪除</button></div>`).join(''); }
-        function addUser() { var n = document.getElementById('new-user-name').value.trim(); if(n && !users.includes(n)) { users.push(n); saveAll(); updateUserDropdown(); renderSettingsUsers(); } }
-        function deleteUser(n) { if(users.length > 1 && confirm('確定？')) { users = users.filter(u => u !== n); saveAll(); updateUserDropdown(); renderSettingsUsers(); } }
-        function exportData() { const blob = new Blob([JSON.stringify({recs:records, prices:marketPrices, hist:assetHistory, users:users})], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `投資備份_FIFO.json`; a.click(); }
-        function importData(e) { const r = new FileReader(); r.onload = function(re) { const d = JSON.parse(re.target.result); records = d.recs; marketPrices = d.prices; assetHistory = d.hist; users = d.users; saveAll(); location.reload(); }; r.readAsText(e.target.files[0]); }
-        function onUserChange() { render(); }
+        '<div class="asset-split">' +
+          '<div class="asset-box">' +
+            '<div class="asset-head"><span class="asset-name">🇹🇼 00675L</span><span class="asset-tgt">目標 <strong>' + q.t675 + '</strong> 萬</span></div>' +
+            '<input type="number" step="0.1" placeholder="實際市值(萬)" value="' + rec.a675 + '" onchange="updateRecField(' + q.idx + ', \'a675\', this.value, ' + modalArg + ')" />' +
+            '<div class="bias-row">' +
+              '<input type="number" step="0.1" placeholder="BIAS20%" value="' + rec.b20_675 + '" onchange="updateRecField(' + q.idx + ', \'b20_675\', this.value, ' + modalArg + ')" />' +
+              '<select onchange="updateRecField(' + q.idx + ', \'slope675\', this.value, ' + modalArg + ')">' +
+                '<option value="up" ' + (rec.slope675 === 'up' ? 'selected' : '') + '>斜率↗向上</option>' +
+                '<option value="down" ' + (rec.slope675 === 'down' ? 'selected' : '') + '>斜率↘向下</option>' +
+              '</select>' +
+            '</div>' +
+            '<div style="margin-top:4px;">' +
+              '<input type="number" step="0.1" style="padding:4px 5px;font-size:0.74rem;min-height:28px;" placeholder="BIAS10% (選填, >13%鎖利)" value="' + rec.b10_675 + '" onchange="updateRecField(' + q.idx + ', \'b10_675\', this.value, ' + modalArg + ')" />' +
+            '</div>' +
+            '<div class="decision-pill pill-' + q.dec675.status + '">' + q.dec675.text + '</div>' +
+          '</div>' +
 
-        function renderSyncPrices() {
-            var user = document.getElementById('user-select').value;
-            var date = document.getElementById('sync-history-date').value;
-            var res = calculateFIFO(user, date);
-            var port = res.currentPortfolio;
-            var targets = Object.keys(port).filter(t => port[t].shares > 0.01);
-            var container = document.getElementById('sync-price-list');
-            container.innerHTML = targets.length ? targets.map(t => `
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <span style="font-size:14px;">${t} (${Math.round(port[t].shares)}股)</span>
-                    <input type="number" class="sync-price-input" data-code="${t}" style="width:120px;" placeholder="單價">
-                </div>`).join('') : '<p style="color:gray;text-align:center;">此日期無持股</p>';
-        }
+          '<div class="asset-box">' +
+            '<div class="asset-head"><span class="asset-name">🇺🇸 QLD (台幣)</span><span class="asset-tgt">目標 <strong>' + q.tQld + '</strong> 萬</span></div>' +
+            '<input type="number" step="0.1" placeholder="實際市值(萬)" value="' + rec.aQld + '" onchange="updateRecField(' + q.idx + ', \'aQld\', this.value, ' + modalArg + ')" />' +
+            '<div class="bias-row">' +
+              '<input type="number" step="0.1" placeholder="BIAS20%" value="' + rec.b20_qld + '" onchange="updateRecField(' + q.idx + ', \'b20_qld\', this.value, ' + modalArg + ')" />' +
+              '<select onchange="updateRecField(' + q.idx + ', \'slopeQld\', this.value, ' + modalArg + ')">' +
+                '<option value="up" ' + (rec.slopeQld === 'up' ? 'selected' : '') + '>斜率↗向上</option>' +
+                '<option value="down" ' + (rec.slopeQld === 'down' ? 'selected' : '') + '>斜率↘向下</option>' +
+              '</select>' +
+            '</div>' +
+            '<div style="margin-top:4px;">' +
+              '<input type="number" step="0.1" style="padding:4px 5px;font-size:0.74rem;min-height:28px;" placeholder="BIAS10% (選填, >13%鎖利)" value="' + rec.b10_qld + '" onchange="updateRecField(' + q.idx + ', \'b10_qld\', this.value, ' + modalArg + ')" />' +
+            '</div>' +
+            '<div class="decision-pill pill-' + q.decQld.status + '">' + q.decQld.text + '</div>' +
+          '</div>' +
+        '</div>' +
 
-        // ✨ 修正後的儲存快照函式：補錄「今天」的價格時，會同步寫回現價資料庫
-        function saveHistoryPoint() {
-            var user = document.getElementById('user-select').value;
-            var date = document.getElementById('sync-history-date').value;
-            var inputs = document.getElementsByClassName('sync-price-input');
-            var dayVal = 0; var dayCost = 0;
-            var res = calculateFIFO(user, date);
-            var port = res.currentPortfolio;
-            
-            if (!marketPrices[user]) marketPrices[user] = {};
-            // 檢查補錄的日期是否為今天
-            var isToday = (date === new Date().toISOString().split('T')[0]);
+        '<div class="eng-b-bar">' +
+          '<span>' + (q.hasAnyActual ? '雙標的合計：<strong>' + q.actualTotal + ' 萬</strong>' : '尚未輸入本季市值') + '</span>' +
+          (!fromModal ? '<button type="button" class="btn-sm" style="padding:3px 7px;font-size:0.7rem;" onclick="toggleEngB(' + q.idx + ')">' + (isEngBOpen ? '▲ 收合引擎B' : '⚡ 季中加碼 / V轉校準') + '</button>' : '') +
+        '</div>' +
 
-            for(let input of inputs) {
-                var p = parseFloat(input.value) || 0;
-                var code = input.dataset.code;
-                dayVal += port[code].shares * p;
-                dayCost += port[code].shares * port[code].avgCost;
-                
-                // 如果是今天，同步將價格寫入 marketPrices 現價庫
-                if (isToday) {
-                    marketPrices[user][code] = p;
-                }
-            }
-            if(!assetHistory[user]) assetHistory[user] = [];
-            var exist = assetHistory[user].findIndex(h => h.date === date);
-            var snap = { date, value: Math.round(dayVal), cost: Math.round(dayCost) };
-            if(exist > -1) assetHistory[user][exist] = snap; else assetHistory[user].push(snap);
-            saveAll(); render(); alert('快照與今日市價已同步儲存成功！');
-        }
+        '<div class="eng-b-panel ' + (isEngBOpen ? 'open' : '') + '">' +
+          '<div style="font-size:0.74rem;font-weight:700;color:#0f172a;">📉 V 轉三階段目標校準 & 00859B 彈藥出擊</div>' +
+          '<div class="stage-btns">' +
+            '<button type="button" class="stage-btn ' + (rec.stage === 'normal' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'normal\', ' + modalArg + ')">標準軌道</button>' +
+            '<button type="button" class="stage-btn ' + (rec.stage === 'stage1' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'stage1\', ' + modalArg + ')">1.大跌下修</button>' +
+            '<button type="button" class="stage-btn ' + (rec.stage === 'stage2' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'stage2\', ' + modalArg + ')">2.回溫定錨</button>' +
+            '<button type="button" class="stage-btn ' + (rec.stage === 'stage3' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'stage3\', ' + modalArg + ')">3.乖離鎖利</button>' +
+          '</div>' +
+          '<div class="quick-dip-row">' +
+            '<span style="font-size:0.7rem;color:var(--muted);align-self:center;">快跌扣00859B：</span>' +
+            '<button type="button" class="dip-chip" onclick="applyQuickDip(' + q.idx + ', 0.30)">-12% (30%)</button>' +
+            '<button type="button" class="dip-chip" onclick="applyQuickDip(' + q.idx + ', 0.50)">-15% (50%)</button>' +
+            '<button type="button" class="dip-chip" onclick="applyQuickDip(' + q.idx + ', 0.20)">-18% (20%)</button>' +
+          '</div>' +
+          '<div class="grid-3" style="margin-top:6px;">' +
+            '<div><label>季初基準本金</label><input type="number" step="0.1" placeholder="萬" value="' + rec.midBaseVal + '" onchange="updateRecField(' + q.idx + ', \'midBaseVal\', this.value, ' + modalArg + ')" /></div>' +
+            '<div><label>加碼當下市值</label><input type="number" step="0.1" placeholder="萬" value="' + rec.dipStartVal + '" onchange="updateRecField(' + q.idx + ', \'dipStartVal\', this.value, ' + modalArg + ')" /></div>' +
+            '<div><label>季中累積加碼</label><input type="number" step="0.1" placeholder="萬" value="' + rec.dipAdded + '" onchange="updateRecField(' + q.idx + ', \'dipAdded\', this.value, ' + modalArg + ')" /></div>' +
+          '</div>' +
+          stage3Alert +
+        '</div>' +
+      '</div>'
+    );
+  }
 
-        init();
-    </script>
+  function render() {
+    calculateAll();
+    const latestQ = computedQuarters[computedQuarters.length - 1];
+    const nextMeta = getQuarterMeta(state.quartersCount);
+
+    let lastValidActual = 0;
+    let lastValidLabel = '待輸入';
+    for (let i = computedQuarters.length - 1; i >= 0; i--) {
+      if (computedQuarters[i].hasAnyActual) {
+        lastValidActual = computedQuarters[i].actualTotal;
+        lastValidLabel = computedQuarters[i].ym + ' 實績';
+        break;
+      }
+    }
+
+    const ammoTotal = Math.round((state.bond00859b + state.vtPool + state.bonusPool) * 10) / 10;
+    const totalNetAsset = Math.round((lastValidActual + ammoTotal) * 10) / 10;
+    const firePct = Math.min(100, Math.round((totalNetAsset / 5000) * 1000) / 10);
+
+    document.getElementById('firePctText').innerText = firePct + '% (' + totalNetAsset + ' / 5,000 萬)';
+    document.getElementById('fireBarFill').style.width = firePct + '%';
+    document.getElementById('totalNetAssetText').innerText = '總投資資產：' + totalNetAsset + ' 萬（不含12萬命脈）';
+
+    document.getElementById('statTarget').innerText = latestQ.activeTotalTarget + ' 萬';
+    document.getElementById('statTargetSub').innerText = latestQ.t675 + ' + ' + latestQ.tQld + ' 萬';
+    document.getElementById('statActual').innerText = lastValidActual > 0 ? lastValidActual + ' 萬' : '-';
+    document.getElementById('statActualSub').innerText = lastValidLabel;
+    document.getElementById('statAmmo').innerText = ammoTotal + ' 萬';
+    document.getElementById('statAmmoSub').innerText = '債' + state.bond00859b + ' / VT' + state.vtPool + ' / 獎' + state.bonusPool;
+
+    const ileoWarn = state.ileo < 12 ? ' warn' : '';
+    document.getElementById('poolChips').innerHTML =
+      '<span class="pool-chip' + ileoWarn + '">iLEO <strong>' + state.ileo + '</strong>/12萬</span>' +
+      '<span class="pool-chip">00859B <strong>' + state.bond00859b + '</strong>萬</span>' +
+      '<span class="pool-chip">VT <strong>' + state.vtPool + '</strong>萬</span>' +
+      '<span class="pool-chip">獎金 <strong>' + state.bonusPool + '</strong>萬</span>';
+
+    document.getElementById('btnAddQuarter').innerText = '+ 新增 ' + nextMeta.ym + '/08';
+    const delBtn = document.getElementById('btnDelQuarter');
+    if (state.quartersCount <= 1) {
+      delBtn.disabled = true;
+      delBtn.innerText = '↩️ 刪最新';
+    } else {
+      delBtn.disabled = false;
+      delBtn.innerText = '↩️ 刪 ' + latestQ.ym.slice(2);
+    }
+
+    const visibleList = computedQuarters.slice(-MAX_VISIBLE_QUARTERS).reverse();
+    document.getElementById('quarterListContainer').innerHTML = visibleList.map(function(q) {
+      return buildQuarterCardHtml(q, false);
+    }).join('');
+
+    document.getElementById('listHint').innerText = state.quartersCount > MAX_VISIBLE_QUARTERS
+      ? '首頁顯示最近 ' + MAX_VISIBLE_QUARTERS + ' 季（共 ' + state.quartersCount + ' 季，較早請按「🔍 歷史季」）'
+      : '';
+  }
+
+  let lastSopPlan = null;
+
+  function openSopModal() {
+    document.getElementById('sopModal').style.display = 'flex';
+    renderSopCalc();
+  }
+
+  function renderSopCalc() {
+    const scenario = document.getElementById('sopScenario').value;
+    const amtInput = document.getElementById('sopAmount');
+    const lbl = document.getElementById('sopAmtLabel');
+    const latestQ = computedQuarters[computedQuarters.length - 1];
+
+    const gap675 = Math.max(0, Math.round((latestQ.t675 - (parseFloat(latestQ.rec.a675) || 0)) * 10) / 10);
+    const gapQld = Math.max(0, Math.round((latestQ.tQld - (parseFloat(latestQ.rec.aQld) || 0)) * 10) / 10);
+    const isBefore202902 = latestQ.ym < '2029/02';
+
+    if (scenario === 'bonus') {
+      lbl.innerText = '本次領取獎金 (萬元)';
+      amtInput.disabled = false;
+      let rem = parseFloat(amtInput.value) || 0;
+      const steps = [];
+
+      const ileoNeed = Math.max(0, Math.round((12 - state.ileo) * 10) / 10);
+      const toIleo = Math.min(rem, ileoNeed);
+      rem = Math.round((rem - toIleo) * 10) / 10;
+      steps.push('1️⃣ <strong>一銀 iLEO 命脈：</strong>' + (toIleo > 0 ? '優先撥入 <strong>' + toIleo + ' 萬</strong> 補足至 12 萬' : '已達 12 萬基準，無需撥補'));
+
+      let toQld = 0, to675 = 0;
+      if (isBefore202902) {
+        toQld = Math.min(rem, gapQld);
+        rem = Math.round((rem - toQld) * 10) / 10;
+        to675 = Math.min(rem, gap675);
+        rem = Math.round((rem - to675) * 10) / 10;
+        steps.push('2️⃣ <strong>優先補 QLD (' + latestQ.ym + ' &lt; 2029/02)：</strong>目前缺口 ' + gapQld + ' 萬 → 撥入 <strong>' + toQld + ' 萬</strong>');
+        steps.push('3️⃣ <strong>次要補 00675L：</strong>目前缺口 ' + gap675 + ' 萬 → 撥入 <strong>' + to675 + ' 萬</strong>');
+      } else {
+        to675 = Math.min(rem, gap675);
+        rem = Math.round((rem - to675) * 10) / 10;
+        toQld = Math.min(rem, gapQld);
+        rem = Math.round((rem - toQld) * 10) / 10;
+        steps.push('2️⃣ <strong>2029/02 後雙標的依缺口比例補位：</strong>00675L 撥入 <strong>' + to675 + ' 萬</strong>、QLD 撥入 <strong>' + toQld + ' 萬</strong>');
+      }
+
+      steps.push('4️⃣ <strong>溢流資金進 VT：</strong>剩餘 <strong>' + rem + ' 萬</strong> 全數轉入 VT 資金池');
+
+      lastSopPlan = { type: 'bonus', toIleo: toIleo, toVt: rem };
+      document.getElementById('sopResultBox').innerHTML = steps.map(function(s) { return '<div class="sop-step">' + s + '</div>'; }).join('');
+    } else {
+      lbl.innerText = '本季雙標的總缺口 (自動計算)';
+      const totalGap = Math.round((gap675 + gapQld) * 10) / 10;
+      amtInput.value = totalGap;
+      amtInput.disabled = true;
+
+      let need = totalGap;
+      const useBonus = Math.min(need, state.bonusPool);
+      need = Math.round((need - useBonus) * 10) / 10;
+      const useVt = Math.min(need, state.vtPool);
+      need = Math.round((need - useVt) * 10) / 10;
+
+      const steps = [
+        '📌 <strong>' + latestQ.ym + '/08 總缺口：</strong>' + totalGap + ' 萬（00675L 缺 ' + gap675 + ' 萬 + QLD 缺 ' + gapQld + ' 萬）',
+        '1️⃣ <strong>第一順位動用獎金池：</strong>動用 <strong>' + useBonus + ' 萬</strong>（剩餘 ' + Math.round((state.bonusPool - useBonus) * 10) / 10 + ' 萬）',
+        '2️⃣ <strong>第二順位賣出 VT：</strong>賣出 <strong>' + useVt + ' 萬</strong>（剩餘 ' + Math.round((state.vtPool - useVt) * 10) / 10 + ' 萬）',
+        '3️⃣ <strong>第三順位資金不足：</strong>' + (need > 0 ? '尚缺 <strong>' + need + ' 萬</strong>，依手冊原則「不夠就算了」，不動用 00859B 彈藥庫！' : '已全額補足本季 115% 目標！')
+      ];
+      lastSopPlan = { type: 'q8', useBonus: useBonus, useVt: useVt };
+      document.getElementById('sopResultBox').innerHTML = steps.map(function(s) { return '<div class="sop-step">' + s + '</div>'; }).join('');
+    }
+  }
+
+  function applySopToPools() {
+    if (!lastSopPlan) return;
+    if (lastSopPlan.type === 'bonus') {
+      state.ileo = Math.round((state.ileo + lastSopPlan.toIleo) * 10) / 10;
+      state.vtPool = Math.round((state.vtPool + lastSopPlan.toVt) * 10) / 10;
+    } else {
+      state.bonusPool = Math.max(0, Math.round((state.bonusPool - lastSopPlan.useBonus) * 10) / 10);
+      state.vtPool = Math.max(0, Math.round((state.vtPool - lastSopPlan.useVt) * 10) / 10);
+    }
+    syncPoolInputs();
+    saveState();
+    render();
+    closeModal('sopModal');
+    alert('✅ 資金池餘額已依 SOP 自動更新！');
+  }
+
+  let hitPts = [];
+  function openChartModal() {
+    document.getElementById('chartModal').style.display = 'flex';
+    const wrapper = document.getElementById('chartWrapper');
+    wrapper.innerHTML = '';
+    const data = computedQuarters;
+    const dpr = window.devicePixelRatio || 2;
+    const H = 200, yW = 48, padT = 16, padB = 24;
+    const plotH = H - padT - padB;
+    const stepX = 56;
+    const scrollW = Math.max(280, data.length * stepX + 30);
+
+    let maxVal = 1000;
+    data.forEach(function(q) {
+      if (q.activeTotalTarget > maxVal) maxVal = q.activeTotalTarget;
+      if (q.actualTotal > maxVal) maxVal = q.actualTotal;
+    });
+    maxVal *= 1.12;
+    const getY = function(v) { return padT + plotH - (v / maxVal) * plotH; };
+
+    const yCanvas = document.createElement('canvas');
+    yCanvas.width = yW * dpr; yCanvas.height = H * dpr;
+    yCanvas.style.width = yW + 'px'; yCanvas.style.height = H + 'px';
+    yCanvas.style.flexShrink = '0'; yCanvas.style.borderRight = '1px solid #e2e8f0';
+    wrapper.appendChild(yCanvas);
+
+    const yCtx = yCanvas.getContext('2d');
+    yCtx.scale(dpr, dpr);
+    yCtx.font = '10px sans-serif'; yCtx.fillStyle = '#64748b';
+    yCtx.textAlign = 'right'; yCtx.textBaseline = 'middle';
+    for (let g = 0; g <= 4; g++) {
+      const val = (maxVal / 4) * g;
+      yCtx.fillText(Math.round(val) + '萬', yW - 5, getY(val));
+    }
+
+    const scrollDiv = document.createElement('div');
+    scrollDiv.style.overflowX = 'auto'; scrollDiv.style.flex = '1';
+    wrapper.appendChild(scrollDiv);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = scrollW * dpr; canvas.height = H * dpr;
+    canvas.style.width = scrollW + 'px'; canvas.style.height = H + 'px';
+    scrollDiv.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const getX = function(idx) { return 28 + idx * stepX; };
+
+    for (let g = 0; g <= 4; g++) {
+      const y = getY((maxVal / 4) * g);
+      ctx.strokeStyle = '#f1f5f9'; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(scrollW, y); ctx.stroke();
+    }
+
+    ctx.font = '10px sans-serif'; ctx.fillStyle = '#64748b'; ctx.textAlign = 'center';
+    data.forEach(function(q, i) { ctx.fillText(q.ym.slice(2), getX(i), H - 10); });
+
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    data.forEach(function(q, i) { i === 0 ? ctx.moveTo(getX(i), getY(q.activeTotalTarget)) : ctx.lineTo(getX(i), getY(q.activeTotalTarget)); });
+    ctx.stroke(); ctx.restore();
+
+    ctx.strokeStyle = '#1a73e8'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    let started = false;
+    data.forEach(function(q, i) {
+      if (q.hasAnyActual) {
+        if (!started) { ctx.moveTo(getX(i), getY(q.actualTotal)); started = true; }
+        else ctx.lineTo(getX(i), getY(q.actualTotal));
+      }
+    });
+    ctx.stroke();
+
+    hitPts = [];
+    data.forEach(function(q, i) {
+      const x = getX(i);
+      const yT = getY(q.activeTotalTarget);
+      ctx.beginPath(); ctx.arc(x, yT, 3.5, 0, Math.PI * 2); ctx.fillStyle = '#94a3b8'; ctx.fill();
+
+      if (q.hasAnyActual) {
+        const yA = getY(q.actualTotal);
+        hitPts.push({ x: x, idx: i });
+        ctx.beginPath(); ctx.arc(x, yA, 5, 0, Math.PI * 2); ctx.fillStyle = '#1a73e8'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      } else {
+        hitPts.push({ x: x, idx: i });
+      }
+    });
+
+    canvas.onclick = function(e) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = (e.clientX - rect.left) * (scrollW / rect.width);
+      let best = null, minD = 999;
+      hitPts.forEach(function(p) { const d = Math.abs(p.x - cx); if (d < minD) { minD = d; best = p; } });
+      if (best && minD < 26) {
+        const q = computedQuarters[best.idx];
+        const actStr = q.hasAnyActual ? q.actualTotal + ' 萬 (00675L:' + (q.rec.a675 || 0) + ' / QLD:' + (q.rec.aQld || 0) + ')' : '尚未輸入';
+        document.getElementById('chartTooltip').innerHTML =
+          '<div><strong>' + q.ym + '/08</strong> ｜ 戰略目標：<strong>' + q.activeTotalTarget + ' 萬</strong><br/>實際市值：<span style="color:#1a73e8;font-weight:700;">' + actStr + '</span></div>';
+      }
+    };
+  }
+
+  function openSearchModal() {
+    const sel = document.getElementById('searchSelect');
+    sel.innerHTML = '';
+    for (let i = computedQuarters.length - 1; i >= 0; i--) {
+      const q = computedQuarters[i];
+      const opt = document.createElement('option');
+      opt.value = q.idx;
+      opt.text = q.ym + '/08 （目標 ' + q.activeTotalTarget + ' 萬' + (q.hasAnyActual ? '｜實績 ' + q.actualTotal + ' 萬' : '') + '）';
+      sel.appendChild(opt);
+    }
+    document.getElementById('searchModal').style.display = 'flex';
+    renderSearchQuarter();
+  }
+
+  function renderSearchQuarter() {
+    const idx = parseInt(document.getElementById('searchSelect').value, 10);
+    const q = computedQuarters[idx];
+    if (q) document.getElementById('searchDetailBox').innerHTML = buildQuarterCardHtml(q, true);
+  }
+
+  function openManualModal() {
+    document.getElementById('manualModal').style.display = 'flex';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  function addNextQuarter() {
+    state.quartersCount += 1;
+    saveState();
+    render();
+  }
+
+  function removeLatestQuarter() {
+    if (state.quartersCount <= 1) return;
+    const latestQ = computedQuarters[computedQuarters.length - 1];
+    if (confirm('確定要刪除最新的 ' + latestQ.ym + '/08 執行紀錄嗎？')) {
+      delete state.records[state.quartersCount - 1];
+      state.quartersCount -= 1;
+      saveState();
+      render();
+    }
+  }
+
+  function exportBackup() {
+    const code = JSON.stringify(state);
+    const box = document.getElementById('backupText');
+    box.value = code; box.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function() { alert('✅ 備份碼已複製！請貼到備忘錄保存。'); });
+    } else {
+      document.execCommand('copy'); alert('✅ 備份碼已複製！');
+    }
+  }
+
+  function importBackup() {
+    const raw = document.getElementById('backupText').value.trim();
+    if (!raw) { alert('請先貼上備份碼！'); return; }
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.quartersCount !== 'number') throw new Error();
+      if (confirm('確定還原備份資料？（將覆蓋目前紀錄）')) {
+        state = Object.assign({}, state, parsed);
+        saveState(); syncPoolInputs(); render();
+        document.getElementById('backupText').value = '';
+        alert('🎉 還原成功！');
+      }
+    } catch (e) { alert('❌ 備份碼格式錯誤。'); }
+  }
+
+  function resetAll() {
+    if (confirm('確定清空所有紀錄並恢復為 2026/08 初始狀態？')) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { poolsOpen: true, ileo: 12, bond00859b: 0, vtPool: 0, bonusPool: 0, quartersCount: 2, records: {}, openEngB: {} };
+      syncPoolInputs(); render();
+    }
+  }
+
+  loadState();
+  render();
+</script>
 </body>
 </html>
