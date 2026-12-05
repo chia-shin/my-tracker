@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>投資戰略導航儀 (00675L + QLD)</title>
   
-  <!-- 動態產生之實體 PNG 圖示標籤，解決 iOS Safari 無法讀取 SVG 桌面捷徑的問題 -->
   <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
   <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="" />
 
@@ -159,10 +158,17 @@
       background: #fff; color: #334155; font-weight: 600; cursor: pointer;
     }
     .stage-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .quick-dip-row { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+    .quick-dip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
     .dip-chip {
-      padding: 4px 7px; font-size: 0.7rem; border-radius: 5px; border: 1px solid #fecaca;
-      background: #fef2f2; color: #b91c1c; font-weight: 600; cursor: pointer;
+      padding: 6px 4px; font-size: 0.7rem; border-radius: 6px; border: 1px solid #fecaca;
+      background: #fef2f2; color: #b91c1c; font-weight: 700; cursor: pointer; text-align: center; line-height: 1.3;
+    }
+    .dip-chip.done {
+      background: #e2e8f0; border-color: #cbd5e1; color: #64748b; cursor: default;
+    }
+    .dip-chip:not(.done):active { background: #fee2e2; }
+    .ammo-base-hint {
+      font-size: 0.7rem; color: #475569; margin-top: 6px; display: flex; justify-content: space-between; align-items: center;
     }
 
     /* Modal 彈窗 */
@@ -209,7 +215,6 @@
   const STORAGE_KEY = 'va_dual_engine_v1';
   const MAX_VISIBLE_QUARTERS = 4;
 
-  // 手冊內建 2026/08 ~ 2031/11 目標表 (單位：台幣萬元)
   const PRESET_SCHEDULE = [
     { ym: '2026/08', t675: 596, tQld: 150 },
     { ym: '2026/11', t675: 686, tQld: 200 },
@@ -237,13 +242,13 @@
 
   let state = {
     poolsOpen: false,
-    ileo: 12,           // 一銀 iLEO 現金水庫 (萬)，目標鎖定 12 萬
-    bond00859b: 0,      // 00859B 彈藥庫餘額 (萬)
-    vtPool: 0,          // VT 溢流資金池 (萬)
-    bonusPool: 0,       // 可動用獎金池 (萬)
-    quartersCount: 2,   // 預設載入 2026/08 與 2026/11
-    records: {},        // key: 0, 1, 2...
-    openEngB: {}        // 記錄哪張卡片展開了引擎 B
+    ileo: 12,
+    bond00859b: 0,
+    vtPool: 0,
+    bonusPool: 0,
+    quartersCount: 2,
+    records: {},
+    openEngB: {}
   };
 
   let computedQuarters = [];
@@ -319,7 +324,6 @@
     document.getElementById('app').innerHTML =
       '<div class="app-header">' + logoSvg + '<h1>投資戰略導航儀 (00675L + QLD)</h1></div>' +
 
-      // 1. 5000萬 FIRE 進度與總覽卡片
       '<div class="card" style="padding:10px 12px;">' +
         '<div class="fire-header">' +
           '<span class="fire-title">🎯 5,000 萬停投獎金 / 5%提領門檻</span>' +
@@ -337,7 +341,6 @@
         '</div>' +
       '</div>' +
 
-      // 2. 資金水庫與備份折疊面板
       '<div class="card" style="padding:9px 12px;">' +
         '<div class="pool-bar">' +
           '<div class="pool-chips" id="poolChips"></div>' +
@@ -360,7 +363,6 @@
         '</div>' +
       '</div>' +
 
-      // 3. 操作按鈕列
       '<div class="btn-group">' +
         '<div class="btn-row-top">' +
           '<button type="button" class="btn-add" id="btnAddQuarter" onclick="addNextQuarter()">+ 新增下一季</button>' +
@@ -377,7 +379,6 @@
       '<div id="listHint" class="list-hint"></div>' +
       '<div id="quarterListContainer"></div>' +
 
-      // Modal 1: 資金調度 SOP 精靈
       '<div id="sopModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'sopModal\')">' +
         '<div class="modal-box">' +
           '<div class="modal-header"><span class="modal-title">💧 資金調度 SOP 執行精靈</span><button type="button" class="btn-close" onclick="closeModal(\'sopModal\')">關閉</button></div>' +
@@ -396,7 +397,6 @@
         '</div>' +
       '</div>' +
 
-      // Modal 2: 歷史走勢圖
       '<div id="chartModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'chartModal\')">' +
         '<div class="modal-box">' +
           '<div class="modal-header"><span class="modal-title">📈 雙標的總市值 vs 戰略目標走勢</span><button type="button" class="btn-close" onclick="closeModal(\'chartModal\')">關閉</button></div>' +
@@ -409,7 +409,6 @@
         '</div>' +
       '</div>' +
 
-      // Modal 3: 查詢/編輯歷史季度
       '<div id="searchModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'searchModal\')">' +
         '<div class="modal-box">' +
           '<div class="modal-header"><span class="modal-title">🔍 查詢 / 修改歷史季度</span><button type="button" class="btn-close" onclick="closeModal(\'searchModal\')">關閉</button></div>' +
@@ -418,7 +417,6 @@
         '</div>' +
       '</div>' +
 
-      // Modal 4: 戰略手冊與 2026-2031 目標表
       '<div id="manualModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'manualModal\')">' +
         '<div class="modal-box">' +
           '<div class="modal-header"><span class="modal-title">📖 投資戰略手冊速查</span><button type="button" class="btn-close" onclick="closeModal(\'manualModal\')">關閉</button></div>' +
@@ -432,7 +430,7 @@
           '</div>' +
           '<div class="manual-section">' +
             '<h3>⚡ 引擎 B（季中加碼與 V 轉三階段）</h3>' +
-            '• <strong>快跌乖離（00859B 彈藥比例）</strong>：-12% 買 30%、-15% 買 50%、-18% 買 20%（雙達 -15% 維持 4:1）。<br/>' +
+            '• <strong>快跌乖離（累計水位補齊制）</strong>：-12% 補至 30%、-15% 補至 80%、-18% 補至 100% 抽空（單日跳水直接點最終跌幅即可；雙達 -15% 維持 4:1）。<br/>' +
             '• <strong>緩跌價格</strong>：較本季基準點每跌 10%，買入彈藥庫 10%。<br/>' +
             '• <strong>階段一（下修）</strong>：臨時目標 = (加碼當下總市值 + 加碼額) × 115%。<br/>' +
             '• <strong>階段二（回溫定錨）</strong>：站回 10MA 後，標準目標 = (季初本金 + 季中總加碼) × 115%。<br/>' +
@@ -510,7 +508,8 @@
         stage: 'normal',
         dipStartVal: '',
         dipAdded: '',
-        midBaseVal: ''
+        midBaseVal: '',
+        initAmmoBase: ''
       };
     }
     return state.records[idx];
@@ -519,6 +518,9 @@
   function updateRecField(idx, field, val, fromModal) {
     const rec = getRecord(idx);
     rec[field] = val;
+    if (field === 'dipAdded' && (val === '' || parseFloat(val) === 0)) {
+      rec.initAmmoBase = '';
+    }
     saveState();
     render();
     if (fromModal) renderSearchQuarter();
@@ -530,14 +532,38 @@
     render();
   }
 
-  function applyQuickDip(idx, pct) {
-    const ammo = state.bond00859b || 0;
-    if (ammo <= 0) {
-      alert('目前 00859B 彈藥庫餘額為 0 萬，請先在上方「💧 資金池」輸入彈藥庫金額！');
+  function getInitialAmmoBase(rec) {
+    const currentRem = state.bond00859b || 0;
+    const alreadyAdded = parseFloat(rec.dipAdded) || 0;
+    if (alreadyAdded > 0 && rec.initAmmoBase !== '' && rec.initAmmoBase !== undefined && !isNaN(parseFloat(rec.initAmmoBase))) {
+      return parseFloat(rec.initAmmoBase);
+    }
+    return Math.round((currentRem + alreadyAdded) * 100) / 100;
+  }
+
+  // 累計水位補齊制：targetCumPct 分別為 0.30 (-12%)、0.80 (-15%)、1.00 (-18%)
+  function applyQuickDip(idx, targetCumPct, labelStr) {
+    const currentRem = state.bond00859b || 0;
+    const rec = getRecord(idx);
+    const alreadyAdded = parseFloat(rec.dipAdded) || 0;
+    const initBase = getInitialAmmoBase(rec);
+
+    if (initBase <= 0 || currentRem <= 0) {
+      alert('目前 00859B 彈藥庫餘額為 0 萬，已全數出擊完畢！');
       return;
     }
-    const addAmt = Math.round(ammo * pct * 10) / 10;
-    const rec = getRecord(idx);
+
+    const targetCumAmt = Math.round(initBase * targetCumPct * 100) / 100;
+    const rawDeduct = Math.round((targetCumAmt - alreadyAdded) * 100) / 100;
+
+    if (rawDeduct <= 0.001) {
+      alert('本季已累計出擊 ' + alreadyAdded + ' 萬（達 ' + Math.round((alreadyAdded / initBase) * 100) + '% 水位），已超過或達成 ' + labelStr + ' 的 ' + Math.round(targetCumPct * 100) + '% 水位，無需重複扣款！');
+      return;
+    }
+
+    const actualDeduct = Math.min(currentRem, rawDeduct);
+    rec.initAmmoBase = initBase;
+
     const curTotal = (parseFloat(rec.a675) || 0) + (parseFloat(rec.aQld) || 0);
     if (!rec.midBaseVal && curTotal > 0) {
       rec.midBaseVal = curTotal;
@@ -545,13 +571,26 @@
     if (!rec.dipStartVal && curTotal > 0) {
       rec.dipStartVal = curTotal;
     }
-    rec.dipAdded = Math.round(((parseFloat(rec.dipAdded) || 0) + addAmt) * 10) / 10;
+
+    rec.dipAdded = Math.round((alreadyAdded + actualDeduct) * 100) / 100;
     rec.stage = 'stage1';
-    state.bond00859b = Math.max(0, Math.round((ammo - addAmt) * 10) / 10);
+    state.bond00859b = Math.max(0, Math.round((currentRem - actualDeduct) * 100) / 100);
+
     syncPoolInputs();
     saveState();
     render();
-    alert('⚡ 已試算並扣除 00859B 彈藥 ' + addAmt + ' 萬！\n目標已自動切換為「階段一：大跌臨時目標（下修）」。\n（若 00675L 與 QLD 同時達 -15%，請依手冊維持 4:1 買進）');
+
+    const remNote = state.bond00859b === 0
+      ? '🔥 00859B 彈藥庫已 100% 全數出擊抽空！'
+      : '剩餘 00859B 彈藥：' + state.bond00859b + ' 萬';
+
+    alert(
+      '⚡ 觸發 ' + labelStr + '（累計水位補齊至 ' + Math.round(targetCumPct * 100) + '%）：\n' +
+      '• 本次補齊出擊：' + actualDeduct + ' 萬\n' +
+      '• 本季累計加碼：' + rec.dipAdded + ' / ' + initBase + ' 萬\n' +
+      '• ' + remNote + '\n' +
+      '（目標已自動切換為「階段一：大跌臨時目標」）'
+    );
   }
 
   function evalEngineADecision(actualStr, target, bias20Str, slope, bias10Str, nextTarget, isQ3_675) {
@@ -664,6 +703,19 @@
     };
     const stInfo = stageLabels[rec.stage || 'normal'];
 
+    // 累計水位補齊制計算：顯示現在按下去「會補扣多少萬」
+    const initBase = getInitialAmmoBase(rec);
+    const alreadyAdded = parseFloat(rec.dipAdded) || 0;
+    const remBond = state.bond00859b || 0;
+
+    const need12 = Math.min(remBond, Math.max(0, Math.round((initBase * 0.30 - alreadyAdded) * 100) / 100));
+    const need15 = Math.min(remBond, Math.max(0, Math.round((initBase * 0.80 - alreadyAdded) * 100) / 100));
+    const need18 = Math.min(remBond, Math.max(0, Math.round((initBase * 1.00 - alreadyAdded) * 100) / 100));
+
+    const btn12Text = need12 > 0 ? '補 ' + need12 + ' 萬' : '已達標 ✓';
+    const btn15Text = need15 > 0 ? '補 ' + need15 + ' 萬' : '已達標 ✓';
+    const btn18Text = need18 > 0 ? '補 ' + need18 + ' 萬' : '已抽空 ✓';
+
     let stage3Alert = '';
     if (rec.stage === 'stage3' && q.hasAnyActual) {
       const excess = Math.max(0, Math.round((q.actualTotal - q.activeTotalTarget) * 10) / 10);
@@ -733,11 +785,14 @@
             '<button type="button" class="stage-btn ' + (rec.stage === 'stage2' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'stage2\', ' + modalArg + ')">2.回溫定錨</button>' +
             '<button type="button" class="stage-btn ' + (rec.stage === 'stage3' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'stage3\', ' + modalArg + ')">3.乖離鎖利</button>' +
           '</div>' +
+          '<div class="ammo-base-hint">' +
+            '<span>彈藥總基準：<strong>' + initBase + ' 萬</strong>（剩 ' + remBond + ' 萬）</span>' +
+            '<span>單日跳水直接點最終跌幅</span>' +
+          '</div>' +
           '<div class="quick-dip-row">' +
-            '<span style="font-size:0.7rem;color:var(--muted);align-self:center;">快跌扣00859B：</span>' +
-            '<button type="button" class="dip-chip" onclick="applyQuickDip(' + q.idx + ', 0.30)">-12% (30%)</button>' +
-            '<button type="button" class="dip-chip" onclick="applyQuickDip(' + q.idx + ', 0.50)">-15% (50%)</button>' +
-            '<button type="button" class="dip-chip" onclick="applyQuickDip(' + q.idx + ', 0.20)">-18% (20%)</button>' +
+            '<button type="button" class="dip-chip ' + (need12 <= 0 ? 'done' : '') + '" onclick="applyQuickDip(' + q.idx + ', 0.30, \'-12%\')">-12% (累計30%)<br/>' + btn12Text + '</button>' +
+            '<button type="button" class="dip-chip ' + (need15 <= 0 ? 'done' : '') + '" onclick="applyQuickDip(' + q.idx + ', 0.80, \'-15%\')">-15% (累計80%)<br/>' + btn15Text + '</button>' +
+            '<button type="button" class="dip-chip ' + (need18 <= 0 ? 'done' : '') + '" onclick="applyQuickDip(' + q.idx + ', 1.00, \'-18%\')">-18% (累計100%)<br/>' + btn18Text + '</button>' +
           '</div>' +
           '<div class="grid-3" style="margin-top:6px;">' +
             '<div><label>季初基準本金</label><input type="number" step="0.1" placeholder="萬" value="' + rec.midBaseVal + '" onchange="updateRecField(' + q.idx + ', \'midBaseVal\', this.value, ' + modalArg + ')" /></div>' +
