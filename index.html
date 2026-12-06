@@ -45,11 +45,10 @@
     .card { background: var(--card); border-radius: 12px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(15,23,42,0.06); border: 1px solid rgba(226,232,240,0.8); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-    label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; font-weight: 500; }
+    label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; font-weight: 500; }
     input, select {
-      width: 100%; padding: 7px 8px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 0.88rem; background: #fff; color: var(--text); min-height: 36px;
+      width: 100%; padding: 6px 7px; border: 1px solid var(--border); border-radius: 7px;
+      font-size: 0.86rem; background: #fff; color: var(--text); min-height: 34px;
     }
     input:focus, select:focus { outline: none; border-color: var(--primary); }
 
@@ -72,13 +71,12 @@
 
     /* 資金池摘要列 */
     .pool-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .pool-chips { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+    .pool-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; align-items: center; }
     .pool-chip {
-      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px 6px;
-      font-size: 0.72rem; color: #334155; white-space: nowrap;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 4px 9px;
+      font-size: 0.78rem; color: #1e3a8a; white-space: nowrap;
     }
-    .pool-chip strong { color: #0f172a; }
-    .pool-chip.warn { background: var(--warn-bg); border-color: #fde68a; color: #92400e; }
+    .pool-chip strong { color: #0f172a; font-size: 0.86rem; }
     .btn-sm {
       background: #f1f5f9; color: #334155; padding: 6px 9px; border-radius: 7px;
       font-size: 0.75rem; font-weight: 600; border: 1px solid #cbd5e1; white-space: nowrap; cursor: pointer; flex-shrink: 0;
@@ -111,30 +109,30 @@
     .q-card.st-sell { border-left-color: var(--sell); }
     .q-card.st-wait { border-left-color: var(--warn); }
     .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-    .q-title-wrap { display: flex; align-items: center; gap: 6px; }
     .q-title { font-weight: 800; font-size: 1rem; color: #0f172a; }
-    .q-badge-stage {
-      font-size: 0.68rem; padding: 2px 6px; border-radius: 5px; font-weight: 700;
-      background: #e0f2fe; color: #0369a1;
-    }
-    .q-badge-stage.s1 { background: #fef2f2; color: #b91c1c; }
-    .q-badge-stage.s2 { background: #fef3c7; color: #b45309; }
-    .q-badge-stage.s3 { background: #dcfce7; color: #15803d; }
     .q-total-target { font-size: 0.8rem; color: var(--muted); text-align: right; }
-    .q-total-target strong { color: #0f172a; font-size: 0.9rem; }
+    .q-total-target strong { color: #0f172a; font-size: 0.92rem; }
 
     /* 雙標的區塊 */
     .asset-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .asset-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px; }
-    .asset-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-    .asset-name { font-weight: 700; font-size: 0.82rem; color: #1e293b; }
-    .asset-tgt { font-size: 0.72rem; color: var(--muted); }
+    .asset-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px; min-width: 0; }
+    .asset-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 4px; }
+    .asset-name { font-weight: 700; font-size: 0.82rem; color: #1e293b; white-space: nowrap; }
+    .asset-tgt { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
     .asset-tgt strong { color: #0f172a; }
+    .asset-stage-tag {
+      display: inline-block; font-size: 0.64rem; padding: 1px 5px; border-radius: 4px; font-weight: 700;
+      margin-bottom: 5px; background: #e0f2fe; color: #0369a1;
+    }
+    .asset-stage-tag.s1 { background: #fef2f2; color: #b91c1c; }
+    .asset-stage-tag.s2 { background: #fef3c7; color: #b45309; }
+    .asset-stage-tag.s3 { background: #dcfce7; color: #15803d; }
+
     .bias-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4px; margin-top: 5px; }
     .bias-row input, .bias-row select { padding: 4px 5px; font-size: 0.76rem; min-height: 30px; }
 
     .decision-pill {
-      margin-top: 6px; padding: 5px 6px; border-radius: 6px; font-size: 0.74rem; font-weight: 700;
+      margin-top: 6px; padding: 5px 6px; border-radius: 6px; font-size: 0.73rem; font-weight: 700;
       text-align: center; line-height: 1.35;
     }
     .pill-buy { background: var(--buy-bg); color: var(--buy); border: 1px solid #fecaca; }
@@ -142,37 +140,52 @@
     .pill-wait { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
     .pill-hold { background: #f1f5f9; color: var(--muted); }
 
-    /* 引擎B 季中加碼與三階段面板 */
+    /* 引擎B 獨立雙標的面板 */
     .eng-b-bar {
       display: flex; justify-content: space-between; align-items: center;
       padding-top: 6px; border-top: 1px solid #f1f5f9; font-size: 0.74rem; color: var(--muted);
     }
     .eng-b-panel {
-      display: none; margin-top: 8px; padding: 9px; background: #f8fafc;
-      border: 1px solid #cbd5e1; border-radius: 8px;
+      display: none; margin-top: 8px; padding: 8px; background: #f8fafc;
+      border: 1px solid #cbd5e1; border-radius: 9px;
     }
     .eng-b-panel.open { display: block; }
-    .stage-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 6px 0; }
+    .ammo-base-hint {
+      font-size: 0.7rem; color: #475569; margin-bottom: 7px; padding-bottom: 5px;
+      border-bottom: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center;
+    }
+    .eng-b-split { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .eng-b-col {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px; min-width: 0;
+    }
+    .eng-b-col-title {
+      font-size: 0.76rem; font-weight: 800; color: #0f172a; margin-bottom: 5px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .stage-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-bottom: 6px; }
     .stage-btn {
-      padding: 5px 2px; font-size: 0.68rem; border-radius: 6px; border: 1px solid #cbd5e1;
-      background: #fff; color: #334155; font-weight: 600; cursor: pointer;
+      padding: 4px 2px; font-size: 0.65rem; border-radius: 5px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #334155; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .stage-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .quick-dip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+
+    .quick-dip-col { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
     .dip-chip {
-      padding: 6px 4px; font-size: 0.7rem; border-radius: 6px; border: 1px solid #fecaca;
-      background: #fef2f2; color: #b91c1c; font-weight: 700; cursor: pointer; text-align: center; line-height: 1.3;
+      padding: 5px 5px; font-size: 0.68rem; border-radius: 6px; border: 1px solid #fecaca;
+      background: #fef2f2; color: #b91c1c; font-weight: 700; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
     }
     .dip-chip.done {
-      background: #e2e8f0; border-color: #cbd5e1; color: #64748b; cursor: default;
+      background: #f1f5f9; border-color: #e2e8f0; color: #64748b; cursor: default;
     }
     .dip-chip:not(.done):active { background: #fee2e2; }
-    .ammo-base-hint {
-      font-size: 0.7rem; color: #475569; margin-top: 6px; display: flex; justify-content: space-between; align-items: center;
-    }
+
+    .eng-b-inputs { display: flex; flex-direction: column; gap: 5px; }
+    .eng-b-inputs input { min-height: 30px; padding: 4px 6px; font-size: 0.78rem; }
+
     .btn-return-ammo {
-      width: 100%; margin-top: 6px; padding: 7px 8px; border-radius: 7px; border: none;
-      background: #16a34a; color: #fff; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      width: 100%; margin-top: 6px; padding: 6px 5px; border-radius: 6px; border: none;
+      background: #16a34a; color: #fff; font-size: 0.69rem; font-weight: 700; cursor: pointer; line-height: 1.3;
     }
     .btn-return-ammo:active { background: #15803d; }
 
@@ -217,7 +230,8 @@
   <div id="app"></div>
 
 <script>
-  const STORAGE_KEY = 'va_dual_engine_v1';
+  const STORAGE_KEY = 'va_dual_engine_v3';
+  const LEGACY_KEYS = ['va_dual_engine_v2', 'va_dual_engine_v1'];
   const MAX_VISIBLE_QUARTERS = 4;
 
   const PRESET_SCHEDULE = [
@@ -247,10 +261,7 @@
 
   let state = {
     poolsOpen: false,
-    ileo: 12,
-    bond00859b: 0,
-    vtPool: 0,
-    bonusPool: 0,
+    poolCash: 0,
     quartersCount: 2,
     records: {},
     openEngB: {}
@@ -342,7 +353,7 @@
         '<div class="grid-3" style="margin-top:8px;">' +
           '<div class="stat-box"><div class="stat-label">本季雙標的目標</div><div class="stat-val" id="statTarget">746 萬</div><div class="stat-sub" id="statTargetSub">596 + 150 萬</div></div>' +
           '<div class="stat-box"><div class="stat-label">最新雙標的市值</div><div class="stat-val" id="statActual">-</div><div class="stat-sub" id="statActualSub">待輸入市值</div></div>' +
-          '<div class="stat-box"><div class="stat-label">彈藥庫+備用池</div><div class="stat-val" id="statAmmo">0 萬</div><div class="stat-sub" id="statAmmoSub">00859B + VT + 獎金</div></div>' +
+          '<div class="stat-box"><div class="stat-label">資金池餘額</div><div class="stat-val" id="statAmmo">0 萬</div><div class="stat-sub">待命加碼 / 補位</div></div>' +
         '</div>' +
       '</div>' +
 
@@ -352,13 +363,10 @@
           '<button type="button" class="btn-sm" id="togglePoolBtn" onclick="togglePools()">💧 資金池</button>' +
         '</div>' +
         '<div class="collapse-body" id="poolsBody">' +
-          '<div class="grid-4" style="margin-bottom:8px;">' +
-            '<div><label>iLEO命脈(萬)</label><input type="number" step="0.1" id="inpIleo" oninput="savePools()" /></div>' +
-            '<div><label>00859B彈藥</label><input type="number" step="0.1" id="inpBond" oninput="savePools()" /></div>' +
-            '<div><label>VT溢流池</label><input type="number" step="0.1" id="inpVt" oninput="savePools()" /></div>' +
-            '<div><label>可動用獎金</label><input type="number" step="0.1" id="inpBonus" oninput="savePools()" /></div>' +
+          '<div style="margin-bottom:8px;">' +
+            '<label>資金池總餘額 (萬元)</label>' +
+            '<input type="number" step="0.1" id="inpPoolCash" placeholder="輸入目前待命資金池總額(萬)" oninput="savePools()" />' +
           '</div>' +
-          '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:8px;">※ 一銀 iLEO 需鎖定 12 萬（每月 6 號扣繳房信貸命脈）；00859B 專供引擎 B 季中加碼。</div>' +
           '<input type="text" id="backupText" placeholder="備份碼區：按複製產生，或貼上後按還原" style="font-size:0.74rem;" />' +
           '<div class="backup-btns">' +
             '<button type="button" class="btn-backup" onclick="exportBackup()">📤 複製備份碼</button>' +
@@ -386,17 +394,16 @@
 
       '<div id="sopModal" class="modal-overlay" onclick="if(event.target===this) closeModal(\'sopModal\')">' +
         '<div class="modal-box">' +
-          '<div class="modal-header"><span class="modal-title">💧 資金調度 SOP 執行精靈</span><button type="button" class="btn-close" onclick="closeModal(\'sopModal\')">關閉</button></div>' +
+          '<div class="modal-header"><span class="modal-title">💧 資金調度試算</span><button type="button" class="btn-close" onclick="closeModal(\'sopModal\')">關閉</button></div>' +
           '<div class="grid-2" style="margin-bottom:8px;">' +
             '<div><label>調度情境</label>' +
               '<select id="sopScenario" onchange="renderSopCalc()">' +
-                '<option value="bonus">1. 領獎金日分配 (2/4/7/10月)</option>' +
+                '<option value="bonus">1. 領獎金存入資金池</option>' +
                 '<option value="q8">2. 每季 8 號 115% 補位檢查</option>' +
               '</select>' +
             '</div>' +
             '<div><label id="sopAmtLabel">本次領取獎金 (萬元)</label><input type="number" step="0.1" id="sopAmount" value="30" oninput="renderSopCalc()" /></div>' +
           '</div>' +
-          '<div style="font-size:0.72rem;color:var(--muted);">系統將自動讀取最新一季的 00675L / QLD 缺口，以及您目前的 iLEO、獎金池與 VT 餘額進行試算：</div>' +
           '<div id="sopResultBox" class="sop-result"></div>' +
           '<button type="button" class="btn-sop" style="width:100%;margin-top:10px;padding:10px;border:none;border-radius:8px;font-weight:700;cursor:pointer;" onclick="applySopToPools()">✅ 確認執行並自動更新資金池餘額</button>' +
         '</div>' +
@@ -427,19 +434,18 @@
           '<div class="modal-header"><span class="modal-title">📖 投資戰略手冊速查</span><button type="button" class="btn-close" onclick="closeModal(\'manualModal\')">關閉</button></div>' +
           '<div class="manual-section">' +
             '<h3>⚔️ 引擎 A（每季 2/5/8/11 月 8 號）</h3>' +
-            '• <strong>BIAS20 &lt; 5%</strong>：直接補進至目標市值。<br/>' +
+            '• <strong>BIAS20 &lt; 5%</strong>：直接補進至目標市值（資金池不夠就算了）。<br/>' +
             '• <strong>BIAS20 5%～10%</strong>：斜率向上直接買；斜率向下等回穩。<br/>' +
             '• <strong>BIAS20 &gt; 10%</strong>：暫停買進，等待回穩。<br/>' +
             '• <strong>季初鎖利</strong>：達目標×115%（Q3 00675L 為目標×120%）鎖利。<br/>' +
             '• <strong>季中鎖利</strong>：市值 &gt; 下一季目標 且 BIAS10 &gt; 13%，停利至下一季目標（下一季前兩週不執行）。' +
           '</div>' +
           '<div class="manual-section">' +
-            '<h3>⚡ 引擎 B（季中加碼與 V 轉三階段）</h3>' +
-            '• <strong>快跌乖離（累計水位補齊制）</strong>：-12% 補至 30%、-15% 補至 80%、-18% 補至 100% 抽空（單日跳水直接點最終跌幅即可；雙達 -15% 維持 4:1）。<br/>' +
-            '• <strong>緩跌價格</strong>：較本季基準點每跌 10%，買入彈藥庫 10%。<br/>' +
-            '• <strong>階段一（下修）</strong>：臨時目標 = (加碼當下總市值 + 加碼額) × 115%。<br/>' +
-            '• <strong>階段二（回溫定錨）</strong>：站回 10MA 後，目標 = max(手冊標準目標, (季初本金 + 季中總加碼) × 115%)，不低於主航線。<br/>' +
-            '• <strong>階段三（BIAS10 &gt; 13%）</strong>：賣出超過目標部分＋回收加碼本金買回 00859B，留無成本股。' +
+            '<h3>⚡ 引擎 B（00675L / QLD 獨立加碼與 V 轉校準）</h3>' +
+            '• <strong>快跌乖離（累計水位補齊制）</strong>：-12% 補至 30%、-15% 補至 80%、-18% 補至 100% 抽空（雙標的獨立紀錄，共用資金池基準）。<br/>' +
+            '• <strong>階段一（下修）</strong>：單一標的臨時目標 = (該標的加碼當下市值 + 該標的加碼額) × 115%。<br/>' +
+            '• <strong>階段二（回溫定錨）</strong>：站回 10MA 後，目標 = max(手冊標準目標, (該標的季初本金 + 該標的總加碼) × 115%)。<br/>' +
+            '• <strong>階段三（BIAS10 &gt; 13%）</strong>：賣出該標的超過目標部分＋回收該標的加碼本金存回資金池，留無成本股。' +
           '</div>' +
           '<div class="manual-section">' +
             '<h3>📊 2026/08 ～ 2031/11 戰略目標表（萬元）</h3>' +
@@ -455,10 +461,22 @@
 
   function loadState() {
     buildAppLayout();
-    const saved = localStorage.getItem(STORAGE_KEY);
+    let saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) {
+      for (let i = 0; i < LEGACY_KEYS.length; i++) {
+        saved = localStorage.getItem(LEGACY_KEYS[i]);
+        if (saved) break;
+      }
+    }
     if (saved) {
       try {
-        state = Object.assign({}, state, JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        // 若從舊版多資金池結構升級，自動將舊彈藥與備用池加總為單一資金池
+        if (parsed.poolCash === undefined) {
+          const oldSum = (parseFloat(parsed.bond00859b) || 0) + (parseFloat(parsed.vtPool) || 0) + (parseFloat(parsed.bonusPool) || 0);
+          parsed.poolCash = Math.round(oldSum * 100) / 100;
+        }
+        state = Object.assign({}, state, parsed);
       } catch (e) {}
     }
     syncPoolInputs();
@@ -469,10 +487,7 @@
   }
 
   function syncPoolInputs() {
-    document.getElementById('inpIleo').value = state.ileo;
-    document.getElementById('inpBond').value = state.bond00859b;
-    document.getElementById('inpVt').value = state.vtPool;
-    document.getElementById('inpBonus').value = state.bonusPool;
+    document.getElementById('inpPoolCash').value = state.poolCash;
     const body = document.getElementById('poolsBody');
     const btn = document.getElementById('togglePoolBtn');
     if (state.poolsOpen) {
@@ -491,10 +506,7 @@
   }
 
   function savePools() {
-    state.ileo = parseFloat(document.getElementById('inpIleo').value) || 0;
-    state.bond00859b = parseFloat(document.getElementById('inpBond').value) || 0;
-    state.vtPool = parseFloat(document.getElementById('inpVt').value) || 0;
-    state.bonusPool = parseFloat(document.getElementById('inpBonus').value) || 0;
+    state.poolCash = parseFloat(document.getElementById('inpPoolCash').value) || 0;
     saveState();
     render();
   }
@@ -510,20 +522,35 @@
         slopeQld: 'up',
         b10_675: '',
         b10_qld: '',
-        stage: 'normal',
-        dipStartVal: '',
-        dipAdded: '',
-        midBaseVal: '',
+        stage675: 'normal',
+        midBase675: '',
+        dipStart675: '',
+        dipAdded675: '',
+        stageQld: 'normal',
+        midBaseQld: '',
+        dipStartQld: '',
+        dipAddedQld: '',
         initAmmoBase: ''
       };
     }
-    return state.records[idx];
+    const r = state.records[idx];
+    if (!r.stage675) r.stage675 = 'normal';
+    if (!r.stageQld) r.stageQld = 'normal';
+    if (r.midBase675 === undefined) r.midBase675 = '';
+    if (r.dipStart675 === undefined) r.dipStart675 = '';
+    if (r.dipAdded675 === undefined) r.dipAdded675 = '';
+    if (r.midBaseQld === undefined) r.midBaseQld = '';
+    if (r.dipStartQld === undefined) r.dipStartQld = '';
+    if (r.dipAddedQld === undefined) r.dipAddedQld = '';
+    if (r.initAmmoBase === undefined) r.initAmmoBase = '';
+    return r;
   }
 
   function updateRecField(idx, field, val, fromModal) {
     const rec = getRecord(idx);
     rec[field] = val;
-    if (field === 'dipAdded' && (val === '' || parseFloat(val) === 0)) {
+    const totalAdded = (parseFloat(rec.dipAdded675) || 0) + (parseFloat(rec.dipAddedQld) || 0);
+    if (totalAdded === 0) {
       rec.initAmmoBase = '';
     }
     saveState();
@@ -537,83 +564,107 @@
     render();
   }
 
+  // 本季初始資金池總基準 = 目前剩餘資金池 + 00675L已加碼 + QLD已加碼
   function getInitialAmmoBase(rec) {
-    const currentRem = state.bond00859b || 0;
-    const alreadyAdded = parseFloat(rec.dipAdded) || 0;
-    if (alreadyAdded > 0 && rec.initAmmoBase !== '' && rec.initAmmoBase !== undefined && !isNaN(parseFloat(rec.initAmmoBase))) {
+    const currentRem = state.poolCash || 0;
+    const totalAdded = (parseFloat(rec.dipAdded675) || 0) + (parseFloat(rec.dipAddedQld) || 0);
+    if (totalAdded > 0 && rec.initAmmoBase !== '' && rec.initAmmoBase !== undefined && !isNaN(parseFloat(rec.initAmmoBase))) {
       return parseFloat(rec.initAmmoBase);
     }
-    return Math.round((currentRem + alreadyAdded) * 100) / 100;
+    return Math.round((currentRem + totalAdded) * 100) / 100;
   }
 
-  function applyQuickDip(idx, targetCumPct, labelStr) {
-    const currentRem = state.bond00859b || 0;
+  function applyQuickDipAsset(idx, assetKey, targetCumPct, labelStr, fromModal) {
+    const currentRem = state.poolCash || 0;
     const rec = getRecord(idx);
-    const alreadyAdded = parseFloat(rec.dipAdded) || 0;
+    const added675 = parseFloat(rec.dipAdded675) || 0;
+    const addedQld = parseFloat(rec.dipAddedQld) || 0;
+    const totalAdded = Math.round((added675 + addedQld) * 100) / 100;
     const initBase = getInitialAmmoBase(rec);
 
     if (initBase <= 0 || currentRem <= 0) {
-      alert('目前 00859B 彈藥庫餘額為 0 萬，已全數出擊完畢！');
+      alert('目前資金池餘額為 0 萬，已全數出擊完畢！');
       return;
     }
 
     const targetCumAmt = Math.round(initBase * targetCumPct * 100) / 100;
-    const rawDeduct = Math.round((targetCumAmt - alreadyAdded) * 100) / 100;
+    const rawDeduct = Math.round((targetCumAmt - totalAdded) * 100) / 100;
 
     if (rawDeduct <= 0.001) {
-      alert('本季已累計出擊 ' + alreadyAdded + ' 萬（達 ' + Math.round((alreadyAdded / initBase) * 100) + '% 水位），已超過或達成 ' + labelStr + ' 的 ' + Math.round(targetCumPct * 100) + '% 水位，無需重複扣款！');
+      alert('本季雙標的已累計出擊 ' + totalAdded + ' 萬（達 ' + Math.round((totalAdded / initBase) * 100) + '% 總水位），已達成 ' + labelStr + ' 的 ' + Math.round(targetCumPct * 100) + '% 水位！');
       return;
     }
 
     const actualDeduct = Math.min(currentRem, rawDeduct);
     rec.initAmmoBase = initBase;
 
-    const curTotal = (parseFloat(rec.a675) || 0) + (parseFloat(rec.aQld) || 0);
-    if (!rec.midBaseVal && curTotal > 0) {
-      rec.midBaseVal = curTotal;
-    }
-    if (!rec.dipStartVal && curTotal > 0) {
-      rec.dipStartVal = curTotal;
+    const is675 = assetKey === '675';
+    const assetName = is675 ? '00675L' : 'QLD';
+    const curAssetVal = parseFloat(is675 ? rec.a675 : rec.aQld) || 0;
+
+    if (is675) {
+      if (!rec.midBase675 && curAssetVal > 0) rec.midBase675 = curAssetVal;
+      if (!rec.dipStart675 && curAssetVal > 0) rec.dipStart675 = curAssetVal;
+      rec.dipAdded675 = Math.round((added675 + actualDeduct) * 100) / 100;
+      rec.stage675 = 'stage1';
+    } else {
+      if (!rec.midBaseQld && curAssetVal > 0) rec.midBaseQld = curAssetVal;
+      if (!rec.dipStartQld && curAssetVal > 0) rec.dipStartQld = curAssetVal;
+      rec.dipAddedQld = Math.round((addedQld + actualDeduct) * 100) / 100;
+      rec.stageQld = 'stage1';
     }
 
-    rec.dipAdded = Math.round((alreadyAdded + actualDeduct) * 100) / 100;
-    rec.stage = 'stage1';
-    state.bond00859b = Math.max(0, Math.round((currentRem - actualDeduct) * 100) / 100);
+    state.poolCash = Math.max(0, Math.round((currentRem - actualDeduct) * 100) / 100);
 
     syncPoolInputs();
     saveState();
     render();
+    if (fromModal) renderSearchQuarter();
 
-    const remNote = state.bond00859b === 0
-      ? '🔥 00859B 彈藥庫已 100% 全數出擊抽空！'
-      : '剩餘 00859B 彈藥：' + state.bond00859b + ' 萬';
+    const newAssetAdded = is675 ? rec.dipAdded675 : rec.dipAddedQld;
+    const remNote = state.poolCash === 0
+      ? '🔥 資金池已 100% 全數出擊抽空！'
+      : '剩餘資金池：' + state.poolCash + ' 萬';
 
     alert(
-      '⚡ 觸發 ' + labelStr + '（累計水位補齊至 ' + Math.round(targetCumPct * 100) + '%）：\n' +
-      '• 本次補齊出擊：' + actualDeduct + ' 萬\n' +
-      '• 本季累計加碼：' + rec.dipAdded + ' / ' + initBase + ' 萬\n' +
+      '⚡ 【' + assetName + '】觸發 ' + labelStr + '（補齊至 ' + Math.round(targetCumPct * 100) + '% 總水位）：\n' +
+      '• 本次撥入 ' + assetName + '：' + actualDeduct + ' 萬\n' +
+      '• ' + assetName + ' 本季累計加碼：' + newAssetAdded + ' 萬\n' +
       '• ' + remNote + '\n' +
-      '（目標已自動切換為「階段一：大跌臨時目標」）'
+      '（' + assetName + ' 已自動切換為「階段一：大跌臨時目標」）'
     );
   }
 
-  // 一鍵確認賣出並歸還加碼本金至 00859B 彈藥庫
-  function confirmStage3Return(idx, fromModal) {
+  function confirmStage3ReturnAsset(idx, assetKey, fromModal) {
     const rec = getRecord(idx);
-    const principalBack = parseFloat(rec.dipAdded) || 0;
+    const is675 = assetKey === '675';
+    const assetName = is675 ? '00675L' : 'QLD';
+    const principalBack = parseFloat(is675 ? rec.dipAdded675 : rec.dipAddedQld) || 0;
+
     const msg = principalBack > 0
-      ? '確定已在券商賣出鎖利，並將加碼本金 ' + principalBack + ' 萬買回 00859B 彈藥庫嗎？\n（確認後 00859B 將自動加回 ' + principalBack + ' 萬，並恢復為「標準軌道」）'
-      : '確定切回「標準軌道」並清空本季加碼狀態嗎？';
+      ? '確定已在券商賣出【' + assetName + '】鎖利，並將加碼本金 ' + principalBack + ' 萬存回資金池嗎？\n（確認後資金池將自動加回 ' + principalBack + ' 萬，且 ' + assetName + ' 恢復為「標準軌道」）'
+      : '確定將【' + assetName + '】切回「標準軌道」並清空本季加碼狀態嗎？';
 
     if (!confirm(msg)) return;
 
     if (principalBack > 0) {
-      state.bond00859b = Math.round(((state.bond00859b || 0) + principalBack) * 100) / 100;
+      state.poolCash = Math.round(((state.poolCash || 0) + principalBack) * 100) / 100;
     }
-    rec.dipAdded = '';
-    rec.dipStartVal = '';
-    rec.initAmmoBase = '';
-    rec.stage = 'normal';
+
+    if (is675) {
+      rec.dipAdded675 = '';
+      rec.dipStart675 = '';
+      rec.stage675 = 'normal';
+    } else {
+      rec.dipAddedQld = '';
+      rec.dipStartQld = '';
+      rec.stageQld = 'normal';
+    }
+
+    const remAdded = (parseFloat(rec.dipAdded675) || 0) + (parseFloat(rec.dipAddedQld) || 0);
+    if (remAdded === 0) {
+      rec.initAmmoBase = '';
+    }
 
     syncPoolInputs();
     saveState();
@@ -621,8 +672,23 @@
     if (fromModal) renderSearchQuarter();
 
     if (principalBack > 0) {
-      alert('✅ 已將 ' + principalBack + ' 萬加回 00859B 彈藥庫（目前 00859B 餘額：' + state.bond00859b + ' 萬），本季已恢復為「標準軌道」！');
+      alert('✅ 已將【' + assetName + '】加碼本金 ' + principalBack + ' 萬存回資金池（目前資金池餘額：' + state.poolCash + ' 萬）！');
     }
+  }
+
+  function calcAssetTarget(baseTarget, stage, dipStartStr, dipAddStr, midBaseStr) {
+    const dipStart = parseFloat(dipStartStr) || 0;
+    const dipAdd = parseFloat(dipAddStr) || 0;
+    const midBase = parseFloat(midBaseStr) || 0;
+
+    if (stage === 'stage1' && (dipStart > 0 || dipAdd > 0)) {
+      return Math.round((dipStart + dipAdd) * 1.15 * 10) / 10;
+    }
+    if ((stage === 'stage2' || stage === 'stage3') && (midBase > 0 || dipAdd > 0)) {
+      const vReboundTarget = Math.round((midBase + dipAdd) * 1.15 * 10) / 10;
+      return Math.max(baseTarget, vReboundTarget);
+    }
+    return baseTarget;
   }
 
   function evalEngineADecision(actualStr, target, bias20Str, slope, bias10Str, nextTarget, isQ3_675) {
@@ -673,28 +739,10 @@
       const nextMeta = getQuarterMeta(i + 1);
       const rec = getRecord(i);
       const baseTotalTarget = meta.t675 + meta.tQld;
-      const ratio675 = meta.t675 / baseTotalTarget;
-      const ratioQld = meta.tQld / baseTotalTarget;
 
-      let activeTotalTarget = baseTotalTarget;
-      let t675 = meta.t675;
-      let tQld = meta.tQld;
-
-      const dipStart = parseFloat(rec.dipStartVal) || 0;
-      const dipAdd = parseFloat(rec.dipAdded) || 0;
-      const midBase = parseFloat(rec.midBaseVal) || 0;
-
-      if (rec.stage === 'stage1' && (dipStart > 0 || dipAdd > 0)) {
-        activeTotalTarget = Math.round((dipStart + dipAdd) * 1.15 * 10) / 10;
-        t675 = Math.round(activeTotalTarget * ratio675 * 10) / 10;
-        tQld = Math.round(activeTotalTarget * ratioQld * 10) / 10;
-      } else if ((rec.stage === 'stage2' || rec.stage === 'stage3') && (midBase > 0 || dipAdd > 0)) {
-        // 防呆保護鎖：階段二與階段三的鎖利目標不低於當季手冊標準目標（baseTotalTarget）
-        const vReboundTarget = Math.round((midBase + dipAdd) * 1.15 * 10) / 10;
-        activeTotalTarget = Math.max(baseTotalTarget, vReboundTarget);
-        t675 = Math.round(activeTotalTarget * ratio675 * 10) / 10;
-        tQld = Math.round(activeTotalTarget * ratioQld * 10) / 10;
-      }
+      const t675 = calcAssetTarget(meta.t675, rec.stage675, rec.dipStart675, rec.dipAdded675, rec.midBase675);
+      const tQld = calcAssetTarget(meta.tQld, rec.stageQld, rec.dipStartQld, rec.dipAddedQld, rec.midBaseQld);
+      const activeTotalTarget = Math.round((t675 + tQld) * 10) / 10;
 
       const isQ3 = meta.ym.endsWith('/08');
       const dec675 = evalEngineADecision(rec.a675, t675, rec.b20_675, rec.slope675, rec.b10_675, nextMeta.t675, isQ3);
@@ -720,6 +768,73 @@
     }
   }
 
+  function buildAssetEngBColumnHtml(q, assetKey, fromModal) {
+    const rec = q.rec;
+    const modalArg = fromModal ? 'true' : 'false';
+    const is675 = assetKey === '675';
+    const title = is675 ? '🇹🇼 00675L' : '🇺🇸 QLD';
+    const stageField = is675 ? 'stage675' : 'stageQld';
+    const midField = is675 ? 'midBase675' : 'midBaseQld';
+    const startField = is675 ? 'dipStart675' : 'dipStartQld';
+    const addField = is675 ? 'dipAdded675' : 'dipAddedQld';
+
+    const stageVal = rec[stageField] || 'normal';
+    const midVal = rec[midField] || '';
+    const startVal = rec[startField] || '';
+    const addVal = rec[addField] || '';
+    const actualVal = parseFloat(is675 ? rec.a675 : rec.aQld) || 0;
+    const targetVal = is675 ? q.t675 : q.tQld;
+
+    const initBase = getInitialAmmoBase(rec);
+    const totalAdded = (parseFloat(rec.dipAdded675) || 0) + (parseFloat(rec.dipAddedQld) || 0);
+    const remPool = state.poolCash || 0;
+
+    const need12 = Math.min(remPool, Math.max(0, Math.round((initBase * 0.30 - totalAdded) * 100) / 100));
+    const need15 = Math.min(remPool, Math.max(0, Math.round((initBase * 0.80 - totalAdded) * 100) / 100));
+    const need18 = Math.min(remPool, Math.max(0, Math.round((initBase * 1.00 - totalAdded) * 100) / 100));
+
+    let stage3Box = '';
+    if (stageVal === 'stage3') {
+      const excess = Math.max(0, Math.round((actualVal - targetVal) * 10) / 10);
+      const principalBack = parseFloat(addVal) || 0;
+      const totalSell = Math.round((excess + principalBack) * 10) / 10;
+      stage3Box =
+        '<div class="pill-sell" style="margin-top:6px;text-align:left;padding:5px 6px;font-size:0.68rem;">' +
+          '🔥 <strong>鎖利執行：</strong>賣超額 <strong>' + excess + '萬</strong> + 回收本金 <strong>' + principalBack + '萬</strong>（共 <strong>' + totalSell + '萬</strong>），本金存回資金池，留無成本股！' +
+          '<button type="button" class="btn-return-ammo" onclick="confirmStage3ReturnAsset(' + q.idx + ', \'' + assetKey + '\', ' + modalArg + ')">✅ 歸還 ' + principalBack + ' 萬至資金池並切回標準</button>' +
+        '</div>';
+    }
+
+    return (
+      '<div class="eng-b-col">' +
+        '<div class="eng-b-col-title">' +
+          '<span>' + title + '</span>' +
+          '<span style="font-size:0.66rem;color:var(--muted);">已加碼 ' + (parseFloat(addVal) || 0) + '萬</span>' +
+        '</div>' +
+
+        '<div class="stage-grid-2x2">' +
+          '<button type="button" class="stage-btn ' + (stageVal === 'normal' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'' + stageField + '\', \'normal\', ' + modalArg + ')">標準軌道</button>' +
+          '<button type="button" class="stage-btn ' + (stageVal === 'stage1' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'' + stageField + '\', \'stage1\', ' + modalArg + ')">1.大跌下修</button>' +
+          '<button type="button" class="stage-btn ' + (stageVal === 'stage2' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'' + stageField + '\', \'stage2\', ' + modalArg + ')">2.回溫定錨</button>' +
+          '<button type="button" class="stage-btn ' + (stageVal === 'stage3' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'' + stageField + '\', \'stage3\', ' + modalArg + ')">3.乖離鎖利</button>' +
+        '</div>' +
+
+        '<div class="quick-dip-col">' +
+          '<button type="button" class="dip-chip ' + (need12 <= 0 ? 'done' : '') + '" onclick="applyQuickDipAsset(' + q.idx + ', \'' + assetKey + '\', 0.30, \'-12%\', ' + modalArg + ')"><span>-12% (30%)</span><span>' + (need12 > 0 ? '補 ' + need12 + '萬' : '已達 ✓') + '</span></button>' +
+          '<button type="button" class="dip-chip ' + (need15 <= 0 ? 'done' : '') + '" onclick="applyQuickDipAsset(' + q.idx + ', \'' + assetKey + '\', 0.80, \'-15%\', ' + modalArg + ')"><span>-15% (80%)</span><span>' + (need15 > 0 ? '補 ' + need15 + '萬' : '已達 ✓') + '</span></button>' +
+          '<button type="button" class="dip-chip ' + (need18 <= 0 ? 'done' : '') + '" onclick="applyQuickDipAsset(' + q.idx + ', \'' + assetKey + '\', 1.00, \'-18%\', ' + modalArg + ')"><span>-18% (100%)</span><span>' + (need18 > 0 ? '補 ' + need18 + '萬' : '抽空 ✓') + '</span></button>' +
+        '</div>' +
+
+        '<div class="eng-b-inputs">' +
+          '<div><label>季初基準本金(萬)</label><input type="number" step="0.1" placeholder="8號執行後市值" value="' + midVal + '" onchange="updateRecField(' + q.idx + ', \'' + midField + '\', this.value, ' + modalArg + ')" /></div>' +
+          '<div><label>加碼當下市值(萬)</label><input type="number" step="0.1" placeholder="抄底前市值" value="' + startVal + '" onchange="updateRecField(' + q.idx + ', \'' + startField + '\', this.value, ' + modalArg + ')" /></div>' +
+          '<div><label>季中累積加碼(萬)</label><input type="number" step="0.1" placeholder="累計投入金額" value="' + addVal + '" onchange="updateRecField(' + q.idx + ', \'' + addField + '\', this.value, ' + modalArg + ')" /></div>' +
+        '</div>' +
+        stage3Box +
+      '</div>'
+    );
+  }
+
   function buildQuarterCardHtml(q, fromModal) {
     const rec = q.rec;
     const modalArg = fromModal ? 'true' : 'false';
@@ -731,51 +846,28 @@
 
     const stageLabels = {
       normal: { text: '主航線 115%', cls: '' },
-      stage1: { text: '階段一：臨時下修目標', cls: 's1' },
-      stage2: { text: '階段二：回溫標準目標', cls: 's2' },
-      stage3: { text: '階段三：BIAS10>13%控盤', cls: 's3' }
+      stage1: { text: '階段一：臨時下修', cls: 's1' },
+      stage2: { text: '階段二：回溫定錨', cls: 's2' },
+      stage3: { text: '階段三：乖離鎖利', cls: 's3' }
     };
-    const stInfo = stageLabels[rec.stage || 'normal'];
+    const st675 = stageLabels[rec.stage675 || 'normal'];
+    const stQld = stageLabels[rec.stageQld || 'normal'];
 
     const initBase = getInitialAmmoBase(rec);
-    const alreadyAdded = parseFloat(rec.dipAdded) || 0;
-    const remBond = state.bond00859b || 0;
-
-    const need12 = Math.min(remBond, Math.max(0, Math.round((initBase * 0.30 - alreadyAdded) * 100) / 100));
-    const need15 = Math.min(remBond, Math.max(0, Math.round((initBase * 0.80 - alreadyAdded) * 100) / 100));
-    const need18 = Math.min(remBond, Math.max(0, Math.round((initBase * 1.00 - alreadyAdded) * 100) / 100));
-
-    const btn12Text = need12 > 0 ? '補 ' + need12 + ' 萬' : '已達標 ✓';
-    const btn15Text = need15 > 0 ? '補 ' + need15 + ' 萬' : '已達標 ✓';
-    const btn18Text = need18 > 0 ? '補 ' + need18 + ' 萬' : '已抽空 ✓';
-
-    let stage3Alert = '';
-    if (rec.stage === 'stage3' && q.hasAnyActual) {
-      const excess = Math.max(0, Math.round((q.actualTotal - q.activeTotalTarget) * 10) / 10);
-      const principalBack = parseFloat(rec.dipAdded) || 0;
-      const totalSell = Math.round((excess + principalBack) * 10) / 10;
-      stage3Alert =
-        '<div class="pill-sell" style="margin-top:6px;text-align:left;padding:7px 8px;">' +
-          '🔥 <strong>階段三鎖利執行：</strong>賣出超額部分 <strong>' + excess + ' 萬</strong> + 回收加碼本金 <strong>' + principalBack + ' 萬</strong>（共 <strong>' + totalSell + ' 萬</strong>），將本金買回 00859B，剩餘獲利部位留場內作「無成本股」！' +
-          '<button type="button" class="btn-return-ammo" onclick="confirmStage3Return(' + q.idx + ', ' + modalArg + ')">✅ 確認已賣出，將 ' + principalBack + ' 萬歸還 00859B 並切回標準軌道</button>' +
-        '</div>';
-    }
-
+    const remPool = state.poolCash || 0;
     const isEngBOpen = fromModal || !!state.openEngB[q.idx];
 
     return (
       '<div class="q-card ' + cardSt + '" style="' + (fromModal ? 'margin-bottom:0;' : '') + '">' +
         '<div class="q-header">' +
-          '<div class="q-title-wrap">' +
-            '<span class="q-title">📅 ' + q.ym + '/08</span>' +
-            '<span class="q-badge-stage ' + stInfo.cls + '">' + stInfo.text + '</span>' +
-          '</div>' +
-          '<div class="q-total-target">總目標 <strong>' + q.activeTotalTarget + ' 萬</strong></div>' +
+          '<span class="q-title">📅 ' + q.ym + '/08</span>' +
+          '<div class="q-total-target">雙標的總目標 <strong>' + q.activeTotalTarget + ' 萬</strong></div>' +
         '</div>' +
 
         '<div class="asset-split">' +
           '<div class="asset-box">' +
             '<div class="asset-head"><span class="asset-name">🇹🇼 00675L</span><span class="asset-tgt">目標 <strong>' + q.t675 + '</strong> 萬</span></div>' +
+            '<span class="asset-stage-tag ' + st675.cls + '">' + st675.text + '</span>' +
             '<input type="number" step="0.1" placeholder="實際市值(萬)" value="' + rec.a675 + '" onchange="updateRecField(' + q.idx + ', \'a675\', this.value, ' + modalArg + ')" />' +
             '<div class="bias-row">' +
               '<input type="number" step="0.1" placeholder="BIAS20%" value="' + rec.b20_675 + '" onchange="updateRecField(' + q.idx + ', \'b20_675\', this.value, ' + modalArg + ')" />' +
@@ -792,6 +884,7 @@
 
           '<div class="asset-box">' +
             '<div class="asset-head"><span class="asset-name">🇺🇸 QLD (台幣)</span><span class="asset-tgt">目標 <strong>' + q.tQld + '</strong> 萬</span></div>' +
+            '<span class="asset-stage-tag ' + stQld.cls + '">' + stQld.text + '</span>' +
             '<input type="number" step="0.1" placeholder="實際市值(萬)" value="' + rec.aQld + '" onchange="updateRecField(' + q.idx + ', \'aQld\', this.value, ' + modalArg + ')" />' +
             '<div class="bias-row">' +
               '<input type="number" step="0.1" placeholder="BIAS20%" value="' + rec.b20_qld + '" onchange="updateRecField(' + q.idx + ', \'b20_qld\', this.value, ' + modalArg + ')" />' +
@@ -813,28 +906,14 @@
         '</div>' +
 
         '<div class="eng-b-panel ' + (isEngBOpen ? 'open' : '') + '">' +
-          '<div style="font-size:0.74rem;font-weight:700;color:#0f172a;">📉 V 轉三階段目標校準 & 00859B 彈藥出擊</div>' +
-          '<div class="stage-btns">' +
-            '<button type="button" class="stage-btn ' + (rec.stage === 'normal' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'normal\', ' + modalArg + ')">標準軌道</button>' +
-            '<button type="button" class="stage-btn ' + (rec.stage === 'stage1' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'stage1\', ' + modalArg + ')">1.大跌下修</button>' +
-            '<button type="button" class="stage-btn ' + (rec.stage === 'stage2' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'stage2\', ' + modalArg + ')">2.回溫定錨</button>' +
-            '<button type="button" class="stage-btn ' + (rec.stage === 'stage3' ? 'active' : '') + '" onclick="updateRecField(' + q.idx + ', \'stage\', \'stage3\', ' + modalArg + ')">3.乖離鎖利</button>' +
-          '</div>' +
           '<div class="ammo-base-hint">' +
-            '<span>彈藥總基準：<strong>' + initBase + ' 萬</strong>（剩 ' + remBond + ' 萬）</span>' +
-            '<span>單日跳水直接點最終跌幅</span>' +
+            '<span>⚡ <strong>資金池基準：' + initBase + ' 萬</strong>（剩 ' + remPool + ' 萬）</span>' +
+            '<span>雙標的獨立紀錄</span>' +
           '</div>' +
-          '<div class="quick-dip-row">' +
-            '<button type="button" class="dip-chip ' + (need12 <= 0 ? 'done' : '') + '" onclick="applyQuickDip(' + q.idx + ', 0.30, \'-12%\')">-12% (累計30%)<br/>' + btn12Text + '</button>' +
-            '<button type="button" class="dip-chip ' + (need15 <= 0 ? 'done' : '') + '" onclick="applyQuickDip(' + q.idx + ', 0.80, \'-15%\')">-15% (累計80%)<br/>' + btn15Text + '</button>' +
-            '<button type="button" class="dip-chip ' + (need18 <= 0 ? 'done' : '') + '" onclick="applyQuickDip(' + q.idx + ', 1.00, \'-18%\')">-18% (累計100%)<br/>' + btn18Text + '</button>' +
+          '<div class="eng-b-split">' +
+            buildAssetEngBColumnHtml(q, '675', fromModal) +
+            buildAssetEngBColumnHtml(q, 'qld', fromModal) +
           '</div>' +
-          '<div class="grid-3" style="margin-top:6px;">' +
-            '<div><label>季初基準本金</label><input type="number" step="0.1" placeholder="萬" value="' + rec.midBaseVal + '" onchange="updateRecField(' + q.idx + ', \'midBaseVal\', this.value, ' + modalArg + ')" /></div>' +
-            '<div><label>加碼當下市值</label><input type="number" step="0.1" placeholder="萬" value="' + rec.dipStartVal + '" onchange="updateRecField(' + q.idx + ', \'dipStartVal\', this.value, ' + modalArg + ')" /></div>' +
-            '<div><label>季中累積加碼</label><input type="number" step="0.1" placeholder="萬" value="' + rec.dipAdded + '" onchange="updateRecField(' + q.idx + ', \'dipAdded\', this.value, ' + modalArg + ')" /></div>' +
-          '</div>' +
-          stage3Alert +
         '</div>' +
       '</div>'
     );
@@ -855,27 +934,22 @@
       }
     }
 
-    const ammoTotal = Math.round((state.bond00859b + state.vtPool + state.bonusPool) * 10) / 10;
-    const totalNetAsset = Math.round((lastValidActual + ammoTotal) * 10) / 10;
+    const poolTotal = Math.round((state.poolCash || 0) * 10) / 10;
+    const totalNetAsset = Math.round((lastValidActual + poolTotal) * 10) / 10;
     const firePct = Math.min(100, Math.round((totalNetAsset / 5000) * 1000) / 10);
 
     document.getElementById('firePctText').innerText = firePct + '% (' + totalNetAsset + ' / 5,000 萬)';
     document.getElementById('fireBarFill').style.width = firePct + '%';
-    document.getElementById('totalNetAssetText').innerText = '總投資資產：' + totalNetAsset + ' 萬（不含12萬命脈）';
+    document.getElementById('totalNetAssetText').innerText = '總投資資產：' + totalNetAsset + ' 萬';
 
     document.getElementById('statTarget').innerText = latestQ.activeTotalTarget + ' 萬';
     document.getElementById('statTargetSub').innerText = latestQ.t675 + ' + ' + latestQ.tQld + ' 萬';
     document.getElementById('statActual').innerText = lastValidActual > 0 ? lastValidActual + ' 萬' : '-';
     document.getElementById('statActualSub').innerText = lastValidLabel;
-    document.getElementById('statAmmo').innerText = ammoTotal + ' 萬';
-    document.getElementById('statAmmoSub').innerText = '債' + state.bond00859b + ' / VT' + state.vtPool + ' / 獎' + state.bonusPool;
+    document.getElementById('statAmmo').innerText = poolTotal + ' 萬';
 
-    const ileoWarn = state.ileo < 12 ? ' warn' : '';
     document.getElementById('poolChips').innerHTML =
-      '<span class="pool-chip' + ileoWarn + '">iLEO <strong>' + state.ileo + '</strong>/12萬</span>' +
-      '<span class="pool-chip">00859B <strong>' + state.bond00859b + '</strong>萬</span>' +
-      '<span class="pool-chip">VT <strong>' + state.vtPool + '</strong>萬</span>' +
-      '<span class="pool-chip">獎金 <strong>' + state.bonusPool + '</strong>萬</span>';
+      '<span class="pool-chip">💧 資金池：<strong>' + poolTotal + ' 萬</strong></span>';
 
     document.getElementById('btnAddQuarter').innerText = '+ 新增 ' + nextMeta.ym + '/08';
     const delBtn = document.getElementById('btnDelQuarter');
@@ -912,38 +986,19 @@
 
     const gap675 = Math.max(0, Math.round((latestQ.t675 - (parseFloat(latestQ.rec.a675) || 0)) * 10) / 10);
     const gapQld = Math.max(0, Math.round((latestQ.tQld - (parseFloat(latestQ.rec.aQld) || 0)) * 10) / 10);
-    const isBefore202902 = latestQ.ym < '2029/02';
 
     if (scenario === 'bonus') {
-      lbl.innerText = '本次領取獎金 (萬元)';
+      lbl.innerText = '本次存入資金池金額 (萬元)';
       amtInput.disabled = false;
-      let rem = parseFloat(amtInput.value) || 0;
-      const steps = [];
+      const addCash = parseFloat(amtInput.value) || 0;
+      const newTotal = Math.round(((state.poolCash || 0) + addCash) * 10) / 10;
 
-      const ileoNeed = Math.max(0, Math.round((12 - state.ileo) * 10) / 10);
-      const toIleo = Math.min(rem, ileoNeed);
-      rem = Math.round((rem - toIleo) * 10) / 10;
-      steps.push('1️⃣ <strong>一銀 iLEO 命脈：</strong>' + (toIleo > 0 ? '優先撥入 <strong>' + toIleo + ' 萬</strong> 補足至 12 萬' : '已達 12 萬基準，無需撥補'));
-
-      let toQld = 0, to675 = 0;
-      if (isBefore202902) {
-        toQld = Math.min(rem, gapQld);
-        rem = Math.round((rem - toQld) * 10) / 10;
-        to675 = Math.min(rem, gap675);
-        rem = Math.round((rem - to675) * 10) / 10;
-        steps.push('2️⃣ <strong>優先補 QLD (' + latestQ.ym + ' &lt; 2029/02)：</strong>目前缺口 ' + gapQld + ' 萬 → 撥入 <strong>' + toQld + ' 萬</strong>');
-        steps.push('3️⃣ <strong>次要補 00675L：</strong>目前缺口 ' + gap675 + ' 萬 → 撥入 <strong>' + to675 + ' 萬</strong>');
-      } else {
-        to675 = Math.min(rem, gap675);
-        rem = Math.round((rem - to675) * 10) / 10;
-        toQld = Math.min(rem, gapQld);
-        rem = Math.round((rem - toQld) * 10) / 10;
-        steps.push('2️⃣ <strong>2029/02 後雙標的依缺口比例補位：</strong>00675L 撥入 <strong>' + to675 + ' 萬</strong>、QLD 撥入 <strong>' + toQld + ' 萬</strong>');
-      }
-
-      steps.push('4️⃣ <strong>溢流資金進 VT：</strong>剩餘 <strong>' + rem + ' 萬</strong> 全數轉入 VT 資金池');
-
-      lastSopPlan = { type: 'bonus', toIleo: toIleo, toVt: rem };
+      const steps = [
+        '1️⃣ <strong>目前資金池餘額：</strong>' + (state.poolCash || 0) + ' 萬',
+        '2️⃣ <strong>本次存入金額：</strong>+' + addCash + ' 萬',
+        '3️⃣ <strong>存入後資金池總額：</strong><strong>' + newTotal + ' 萬</strong>（可供每季 8 號補位或季中大跌加碼）'
+      ];
+      lastSopPlan = { type: 'bonus', addCash: addCash };
       document.getElementById('sopResultBox').innerHTML = steps.map(function(s) { return '<div class="sop-step">' + s + '</div>'; }).join('');
     } else {
       lbl.innerText = '本季雙標的總缺口 (自動計算)';
@@ -951,19 +1006,17 @@
       amtInput.value = totalGap;
       amtInput.disabled = true;
 
-      let need = totalGap;
-      const useBonus = Math.min(need, state.bonusPool);
-      need = Math.round((need - useBonus) * 10) / 10;
-      const useVt = Math.min(need, state.vtPool);
-      need = Math.round((need - useVt) * 10) / 10;
+      const avail = state.poolCash || 0;
+      const useCash = Math.min(totalGap, avail);
+      const remGap = Math.round((totalGap - useCash) * 10) / 10;
+      const remPool = Math.round((avail - useCash) * 10) / 10;
 
       const steps = [
         '📌 <strong>' + latestQ.ym + '/08 總缺口：</strong>' + totalGap + ' 萬（00675L 缺 ' + gap675 + ' 萬 + QLD 缺 ' + gapQld + ' 萬）',
-        '1️⃣ <strong>第一順位動用獎金池：</strong>動用 <strong>' + useBonus + ' 萬</strong>（剩餘 ' + Math.round((state.bonusPool - useBonus) * 10) / 10 + ' 萬）',
-        '2️⃣ <strong>第二順位賣出 VT：</strong>賣出 <strong>' + useVt + ' 萬</strong>（剩餘 ' + Math.round((state.vtPool - useVt) * 10) / 10 + ' 萬）',
-        '3️⃣ <strong>第三順位資金不足：</strong>' + (need > 0 ? '尚缺 <strong>' + need + ' 萬</strong>，依手冊原則「不夠就算了」，不動用 00859B 彈藥庫！' : '已全額補足本季 115% 目標！')
+        '1️⃣ <strong>動用資金池補位：</strong>動用 <strong>' + useCash + ' 萬</strong>（資金池剩餘 ' + remPool + ' 萬）',
+        '2️⃣ <strong>缺口狀態：</strong>' + (remGap > 0 ? '資金池已全數投入，尚缺 <strong>' + remGap + ' 萬</strong>（依手冊原則「不夠就算了」，填上最後補到的市值即可）' : '已全額補足本季 115% 目標！')
       ];
-      lastSopPlan = { type: 'q8', useBonus: useBonus, useVt: useVt };
+      lastSopPlan = { type: 'q8', useCash: useCash };
       document.getElementById('sopResultBox').innerHTML = steps.map(function(s) { return '<div class="sop-step">' + s + '</div>'; }).join('');
     }
   }
@@ -971,17 +1024,15 @@
   function applySopToPools() {
     if (!lastSopPlan) return;
     if (lastSopPlan.type === 'bonus') {
-      state.ileo = Math.round((state.ileo + lastSopPlan.toIleo) * 10) / 10;
-      state.vtPool = Math.round((state.vtPool + lastSopPlan.toVt) * 10) / 10;
+      state.poolCash = Math.round(((state.poolCash || 0) + lastSopPlan.addCash) * 10) / 10;
     } else {
-      state.bonusPool = Math.max(0, Math.round((state.bonusPool - lastSopPlan.useBonus) * 10) / 10);
-      state.vtPool = Math.max(0, Math.round((state.vtPool - lastSopPlan.useVt) * 10) / 10);
+      state.poolCash = Math.max(0, Math.round(((state.poolCash || 0) - lastSopPlan.useCash) * 10) / 10);
     }
     syncPoolInputs();
     saveState();
     render();
     closeModal('sopModal');
-    alert('✅ 資金池餘額已依 SOP 自動更新！');
+    alert('✅ 資金池餘額已自動更新為 ' + state.poolCash + ' 萬！');
   }
 
   let hitPts = [];
@@ -1149,6 +1200,10 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed.quartersCount !== 'number') throw new Error();
       if (confirm('確定還原備份資料？（將覆蓋目前紀錄）')) {
+        if (parsed.poolCash === undefined) {
+          const oldSum = (parseFloat(parsed.bond00859b) || 0) + (parseFloat(parsed.vtPool) || 0) + (parseFloat(parsed.bonusPool) || 0);
+          parsed.poolCash = Math.round(oldSum * 100) / 100;
+        }
         state = Object.assign({}, state, parsed);
         saveState(); syncPoolInputs(); render();
         document.getElementById('backupText').value = '';
@@ -1160,7 +1215,8 @@
   function resetAll() {
     if (confirm('確定清空所有紀錄並恢復為 2026/08 初始狀態？')) {
       localStorage.removeItem(STORAGE_KEY);
-      state = { poolsOpen: true, ileo: 12, bond00859b: 0, vtPool: 0, bonusPool: 0, quartersCount: 2, records: {}, openEngB: {} };
+      LEGACY_KEYS.forEach(function(k) { localStorage.removeItem(k); });
+      state = { poolsOpen: true, poolCash: 0, quartersCount: 2, records: {}, openEngB: {} };
       syncPoolInputs(); render();
     }
   }
